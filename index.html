@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NICKFORGE ✦ Liquid Glass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=UnifrakturCook:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Russo+One&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Marck+Script&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     LIQUID GLASS DESIGN SYSTEM — Apple HIG (iOS 26 / visionOS)
+     ============================================================ */
+  :root {
+    /* --- GOTHIC (default) --- */
+    --bg: #0a0a0c;
+    --bg-deep: #050506;
+    --bg-elevated: rgba(20, 20, 22, 0.62);
+    --bg-elevated-2: rgba(28, 28, 31, 0.62);
+    --bg-elevated-3: rgba(38, 38, 42, 0.72);
+    --label: #e8e4dc;
+    --label-secondary: rgba(232, 228, 220, 0.62);
+    --label-tertiary: rgba(232, 228, 220, 0.32);
+    --accent: #b91c1c;
+    --accent-bright: #dc2626;
+    --accent-glow: rgba(185, 28, 28, 0.45);
+    --gold: #c9a227;
+    --gold-bright: #e8c547;
+    --bone: #d6cfc2;
+    --ash: #6b6b6b;
+    --separator: rgba(201, 162, 39, 0.18);
+    --lg-tint: rgba(20, 20, 22, 0.55);
+    --lg-border: rgba(255, 255, 255, 0.18);
+    --lg-highlight: rgba(255, 255, 255, 0.45);
+    --lg-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    --radius-s: 8px;
+    --radius-m: 14px;
+    --radius-l: 20px;
+    --radius-xl: 28px;
+    --font-display: "Cinzel", "IM Fell English SC", serif;
+    --font-blackletter: "UnifrakturCook", "Cinzel", serif;
+    --font-body: "Cormorant Garamond", Georgia, serif;
+    --font-nick: "UnifrakturCook", "Cinzel", serif;
+    --ambient-1: rgba(185, 28, 28, 0.22);
+    --ambient-2: rgba(201, 162, 39, 0.10);
+    --ambient-3: rgba(120, 10, 10, 0.18);
+  }
+
+  /* --- MATERIAL (DARK Apple HIG Liquid Glass) --- */
+  [data-theme="material"] {
+    --bg: #000000;
+    --bg-deep: #000000;
+    --bg-elevated: rgba(28, 28, 30, 0.62);
+    --bg-elevated-2: rgba(44, 44, 46, 0.62);
+    --bg-elevated-3: rgba(58, 58, 60, 0.72);
+    --label: #ffffff;
+    --label-secondary: rgba(235, 235, 245, 0.6);
+    --label-tertiary: rgba(235, 235, 245, 0.3);
+    --accent: #0a84ff;
+    --accent-bright: #409cff;
+    --accent-glow: rgba(10, 132, 255, 0.35);
+    --gold: #0a84ff;
+    --gold-bright: #64d2ff;
+    --bone: #ffffff;
+    --ash: #8e8e93;
+    --separator: rgba(84, 84, 88, 0.65);
+    --lg-tint: rgba(28, 28, 30, 0.58);
+    --lg-border: rgba(255, 255, 255, 0.12);
+    --lg-highlight: rgba(255, 255, 255, 0.35);
+    --lg-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --radius-s: 10px;
+    --radius-m: 16px;
+    --radius-l: 22px;
+    --radius-xl: 28px;
+    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    --font-blackletter: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    --ambient-1: rgba(10, 132, 255, 0.18);
+    --ambient-2: rgba(191, 90, 242, 0.12);
+    --ambient-3: rgba(255, 55, 95, 0.10);
+  }
+
+  /* --- DOOMSHOP --- */
+  [data-theme="doomshop"] {
+    --bg: #0d0a08;
+    --bg-deep: #060403;
+    --bg-elevated: rgba(26, 20, 16, 0.62);
+    --bg-elevated-2: rgba(36, 27, 21, 0.62);
+    --bg-elevated-3: rgba(51, 38, 28, 0.72);
+    --label: #f0e6d2;
+    --label-secondary: rgba(240, 230, 210, 0.62);
+    --label-tertiary: rgba(240, 230, 210, 0.32);
+    --accent: #ff6b00;
+    --accent-bright: #ff8c1a;
+    --accent-glow: rgba(255, 107, 0, 0.45);
+    --gold: #d4a017;
+    --gold-bright: #ffb833;
+    --bone: #e8dcc0;
+    --ash: #7a6a55;
+    --separator: rgba(255, 107, 0, 0.22);
+    --lg-tint: rgba(26, 20, 16, 0.58);
+    --lg-border: rgba(255, 140, 26, 0.25);
+    --lg-highlight: rgba(255, 184, 51, 0.45);
+    --lg-shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
+    --radius-s: 6px;
+    --radius-m: 10px;
+    --radius-l: 14px;
+    --radius-xl: 18px;
+    --font-display: "Cinzel", "IM Fell English SC", serif;
+    --font-blackletter: "UnifrakturCook", "Cinzel", serif;
+    --font-body: "Cormorant Garamond", Georgia, serif;
+    --ambient-1: rgba(255, 107, 0, 0.22);
+    --ambient-2: rgba(212, 160, 23, 0.14);
+    --ambient-3: rgba(180, 60, 0, 0.20);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html, body {
+    background: var(--bg);
+    color: var(--label);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ============================================================
+     LIQUID AMBIENT BACKGROUND — multiple glows + noise
+     ============================================================ */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(700px 500px at 12% -5%, var(--ambient-1), transparent 65%),
+      radial-gradient(600px 450px at 88% 10%, var(--ambient-2), transparent 60%),
+      radial-gradient(700px 500px at 50% 110%, var(--ambient-3), transparent 65%),
+      radial-gradient(400px 300px at 25% 60%, var(--ambient-2), transparent 70%),
+      radial-gradient(400px 300px at 75% 80%, var(--ambient-1), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    animation: ambientDrift 18s ease-in-out infinite alternate;
+  }
+
+  @keyframes ambientDrift {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-2%, 1%) scale(1.04); }
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    mix-blend-mode: overlay;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* ============================================================
+     LIQUID GLASS CARD — base class
+     ============================================================ */
+  .liquid-glass {
+    position: relative;
+    border-radius: var(--radius-xl);
+    background: var(--lg-tint);
+    backdrop-filter: blur(24px) saturate(180%) brightness(1.05) contrast(1.05);
+    -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(1.05) contrast(1.05);
+    border: 1px solid var(--lg-border);
+    box-shadow:
+      inset 0 1px 0 var(--lg-highlight),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.15),
+      inset 0 0 24px rgba(255, 255, 255, 0.06),
+      var(--lg-shadow),
+      0 2px 8px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                background-color 0.3s ease,
+                border-color 0.3s ease;
+  }
+
+  .liquid-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.75) 0%,
+      rgba(255, 255, 255, 0.18) 28%,
+      rgba(255, 255, 255, 0.0) 50%,
+      rgba(255, 255, 255, 0.18) 72%,
+      rgba(255, 255, 255, 0.55) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .liquid-glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.10) 0%,
+      rgba(255, 255, 255, 0.0) 40%,
+      rgba(0, 0, 0, 0.06) 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .liquid-glass > * { position: relative; z-index: 3; }
+
+  .liquid-glass:hover {
+    transform: translateY(-2px) scale(1.005);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+      inset 0 0 28px rgba(255, 255, 255, 0.1),
+      0 14px 44px rgba(0, 0, 0, 0.35),
+      0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  /* ============================================================
+     DOOMSHOP LOGO
+     ============================================================ */
+  .doomshop-logo {
+    display: none;
+    position: relative;
+    margin: 0 auto 24px;
+    width: 100%;
+    max-width: 340px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  [data-theme="doomshop"] .doomshop-logo { display: flex; }
+
+  .doomshop-logo svg {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 24px rgba(255, 107, 0, 0.4));
+    animation: doomFloat 4s ease-in-out infinite;
+  }
+
+  @keyframes doomFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  /* ============================================================
+     HEADER
+     ============================================================ */
+  header {
+    text-align: center;
+    margin-bottom: 32px;
+    position: relative;
+  }
+
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    color: var(--gold);
+    font-size: 18px;
+    letter-spacing: 4px;
+    opacity: 0.85;
+  }
+
+  .ornament::before,
+  .ornament::after {
+    content: "";
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  [data-theme="material"] .ornament { color: var(--label-tertiary); }
+
+  .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px;
+    background: var(--lg-tint);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 100px;
+    border: 1px solid var(--lg-border);
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 22px;
+    box-shadow:
+      inset 0 1px 0 var(--lg-highlight),
+      0 4px 16px rgba(0, 0, 0, 0.25);
+  }
+
+  .logo-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-bright);
+    box-shadow: 0 0 12px var(--accent-bright), 0 0 24px var(--accent-glow);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.8); }
+  }
+
+  h1 {
+    font-family: var(--font-blackletter);
+    font-size: clamp(42px, 7vw, 78px);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.02;
+    background: linear-gradient(180deg, var(--label) 0%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 14px;
+  }
+
+  [data-theme="material"] h1 {
+    background: linear-gradient(180deg, #ffffff 0%, #8e8e93 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .subtitle {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 19px;
+    color: var(--label-secondary);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  /* ============================================================
+     THEME SWITCHER — liquid glass chips
+     ============================================================ */
+  .theme-switcher {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .theme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 100px;
+    border: 1px solid var(--lg-border);
+    background: var(--lg-tint);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    color: var(--label-secondary);
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow:
+      inset 0 1px 0 var(--lg-highlight),
+      0 4px 16px rgba(0, 0, 0, 0.2);
+  }
+
+  .theme-btn:hover {
+    color: var(--label);
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 var(--lg-highlight),
+      0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+
+  .theme-btn:active {
+    transform: scale(0.96);
+    transition-duration: 0.1s;
+  }
+
+  .theme-btn.active {
+    border-color: var(--accent-bright);
+    color: var(--accent-bright);
+    box-shadow:
+      inset 0 1px 0 var(--lg-highlight),
+      0 0 20px var(--accent-glow);
+  }
+
+  .theme-btn .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid var(--lg-border);
+  }
+
+  /* ============================================================
+     CONTROLS CARD
+     ============================================================ */
+  .controls-card {
+    padding: 28px;
+    margin-bottom: 24px;
+  }
+
+  .section-label {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--gold);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--separator), transparent);
+  }
+
+  .style-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .style-chip {
+    background: var(--bg-elevated-2);
+    border: 1px solid var(--lg-border);
+    border-radius: var(--radius-m);
+    padding: 14px 10px;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--label-secondary);
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  .style-chip:hover {
+    background: var(--bg-elevated-3);
+    color: var(--label);
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 6px 18px rgba(0, 0, 0, 0.25);
+  }
+
+  .style-chip:active {
+    transform: scale(0.96);
+    transition-duration: 0.1s;
+  }
+
+  .style-chip.active {
+    background: var(--accent-glow);
+    border-color: var(--accent-bright);
+    color: var(--gold-bright);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.25),
+      0 0 20px var(--accent-glow);
+  }
+
+  .style-chip .glyph {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  /* ============================================================
+     LENGTH SLIDER
+     ============================================================ */
+  .length-control {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+
+  .length-control label {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--label-secondary);
+    min-width: 130px;
+  }
+
+  input[type="range"] {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    border-radius: 4px;
+    outline: none;
+    opacity: 0.85;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    background: var(--bone);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow:
+      0 0 0 2px var(--bg),
+      0 0 14px var(--accent-glow),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    background: var(--bone);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 14px var(--accent-glow);
+  }
+
+  .length-value {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gold-bright);
+    min-width: 32px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ============================================================
+     FONT PICKER
+     ============================================================ */
+  .font-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .font-chip {
+    background: var(--bg-elevated-2);
+    border: 1px solid var(--lg-border);
+    border-radius: var(--radius-m);
+    padding: 12px 10px;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    text-align: center;
+    color: var(--label-secondary);
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  .font-chip:hover {
+    background: var(--bg-elevated-3);
+    color: var(--label);
+    transform: translateY(-2px);
+  }
+
+  .font-chip:active { transform: scale(0.96); transition-duration: 0.1s; }
+
+  .font-chip.active {
+    background: var(--accent-glow);
+    border-color: var(--accent-bright);
+    color: var(--gold-bright);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.25),
+      0 0 16px var(--accent-glow);
+  }
+
+  .font-chip .preview {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .font-chip .font-name {
+    font-family: var(--font-display);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  /* ============================================================
+     TOGGLES
+     ============================================================ */
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--separator);
+  }
+
+  .toggle-row:last-of-type { border-bottom: none; margin-bottom: 20px; }
+
+  .toggle-label {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--label-secondary);
+  }
+
+  .toggle {
+    position: relative;
+    width: 50px;
+    height: 30px;
+    background: var(--bg-elevated-3);
+    border-radius: 100px;
+    cursor: pointer;
+    transition: background 0.25s;
+    flex-shrink: 0;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.3);
+  }
+
+  .toggle::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    background: var(--label);
+    border-radius: 50%;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow:
+      0 2px 6px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+
+  .toggle.on {
+    background: var(--accent-bright);
+    box-shadow:
+      inset 0 2px 6px rgba(0, 0, 0, 0.25),
+      0 0 16px var(--accent-glow);
+  }
+
+  .toggle.on::after { transform: translateX(20px); }
+
+  /* ============================================================
+     BUTTON
+     ============================================================ */
+  .btn {
+    width: 100%;
+    padding: 18px;
+    border: 1px solid var(--lg-border);
+    border-radius: var(--radius-m);
+    background: var(--lg-tint);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    color: var(--gold-bright);
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      inset 0 1px 0 var(--lg-highlight),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.15),
+      0 6px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .btn:hover {
+    border-color: var(--accent-bright);
+    color: var(--label);
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+      0 12px 36px var(--accent-glow);
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+    transition-duration: 0.1s;
+  }
+
+  /* ============================================================
+     RESULT CARD
+     ============================================================ */
+  .result-card {
+    padding: 44px 24px;
+    margin-bottom: 24px;
+    text-align: center;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .result-card::after {
+    content: "☠";
+    position: absolute;
+    top: 14px;
+    right: 20px;
+    font-size: 28px;
+    color: var(--gold);
+    opacity: 0.14;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .result-nick {
+    position: relative;
+    font-family: var(--font-nick);
+    font-size: clamp(30px, 5.5vw, 56px);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.15;
+    word-break: break-word;
+    padding: 0 12px;
+    background: linear-gradient(180deg, var(--label) 0%, var(--gold) 60%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s;
+    animation: nickPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  [data-theme="material"] .result-nick {
+    background: linear-gradient(180deg, #ffffff 0%, #64d2ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .result-nick:hover {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 18px var(--accent-glow));
+  }
+
+  @keyframes nickPop {
+    0% { opacity: 0; transform: scale(0.85) translateY(14px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .result-hint {
+    position: relative;
+    margin-top: 18px;
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--label-tertiary);
+    letter-spacing: 0.03em;
+    z-index: 3;
+  }
+
+  .copy-toast {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--gold);
+    color: var(--bg);
+    padding: 7px 18px;
+    border-radius: 100px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+    z-index: 5;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+
+  .copy-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ============================================================
+     HISTORY
+     ============================================================ */
+  .history-card { padding: 28px; }
+
+  .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 340px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  .history-list::-webkit-scrollbar { width: 6px; }
+  .history-list::-webkit-scrollbar-track { background: transparent; }
+  .history-list::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--accent), var(--gold));
+    border-radius: 3px;
+  }
+
+  .history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 18px;
+    background: var(--bg-elevated-2);
+    border: 1px solid transparent;
+    border-radius: var(--radius-m);
+    font-family: var(--font-nick);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--bone);
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+    animation: slideIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.10),
+      0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-14px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .history-item:hover {
+    background: var(--bg-elevated-3);
+    border-color: var(--separator);
+    color: var(--gold-bright);
+    transform: translateX(4px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 4px 14px rgba(0, 0, 0, 0.25);
+  }
+
+  .history-item:active { transform: scale(0.98); transition-duration: 0.1s; }
+
+  .history-item .tag {
+    font-family: var(--font-display);
+    font-size: 9px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 100px;
+    background: var(--accent-glow);
+    color: var(--accent-bright);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    flex-shrink: 0;
+  }
+
+  .history-empty {
+    text-align: center;
+    padding: 36px 16px;
+    color: var(--label-tertiary);
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 15px;
+  }
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  footer {
+    text-align: center;
+    margin-top: 52px;
+    font-family: var(--font-display);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--label-tertiary);
+  }
+
+  footer .sep { color: var(--gold); margin: 0 10px; opacity: 0.5; }
+
+  /* ============================================================
+     RESPONSIVE / PERFORMANCE
+     ============================================================ */
+  @media (max-width: 768px) {
+    .liquid-glass {
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 32px 16px 60px; }
+    .controls-card, .history-card { padding: 20px; }
+    .result-card { padding: 28px 16px; }
+    .length-control { flex-wrap: wrap; }
+    .length-control label { min-width: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body data-theme="gothic">
+
+<!-- SVG REFRACTION FILTER -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="liquid-refraction" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012"
+        numOctaves="2" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="10"
+        xChannelSelector="R" yChannelSelector="G" result="displaced"/>
+      <feGaussianBlur in="displaced" stdDeviation="0.4" result="soft"/>
+      <feSpecularLighting in="soft" surfaceScale="3" specularConstant="0.8"
+        specularExponent="18" lighting-color="#ffffff" result="spec">
+        <feDistantLight azimuth="235" elevation="55"/>
+      </feSpecularLighting>
+      <feComposite in="spec" in2="soft" operator="in" result="specMask"/>
+      <feBlend in="soft" in2="specMask" mode="screen"/>
+    </filter>
+  </defs>
+</svg>
+
+<div class="container">
+  <header>
+    <div class="ornament">✦ ☠ ✦</div>
+    <div class="logo-badge">
+      <span class="logo-dot"></span>
+      NICKFORGE · LIQUID GLASS
+    </div>
+
+    <!-- DOOMSHOP LOGO -->
+    <div class="doomshop-logo" aria-hidden="true">
+      <svg viewBox="0 0 760 760" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <g stroke="var(--gold-bright)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="var(--bg-elevated-2)">
+          <path d="M170 90 C140 70 110 85 100 110 C90 135 110 155 140 150 L250 200 L285 165 L195 125 C190 100 185 95 170 90 Z"/>
+          <path d="M590 90 C620 70 650 85 660 110 C670 135 650 155 620 150 L510 200 L475 165 L565 125 C570 100 575 95 590 90 Z"/>
+          <path d="M285 165 L475 165 L475 200 L285 200 Z" fill="var(--bg-elevated)"/>
+          <path d="M300 200 L460 200 L455 250 L305 250 Z" fill="var(--bg-elevated-2)"/>
+        </g>
+        <g stroke="var(--gold-bright)" stroke-width="7" stroke-linejoin="round" fill="var(--bg-elevated-2)">
+          <path d="M250 250 L180 310 L120 280 L90 340 L150 390 L100 450 L40 480 L70 540 L160 560 L220 600 L300 640 L460 640 L540 600 L600 560 L690 540 L720 480 L660 450 L610 390 L670 340 L640 280 L580 310 L510 250 L470 300 L440 250 L400 290 L360 230 L320 290 L290 250 Z"/>
+          <path d="M260 390 L320 360 L345 420 L290 450 Z" fill="var(--bg)" stroke="var(--gold)" stroke-width="5"/>
+          <path d="M500 390 L440 360 L415 420 L470 450 Z" fill="var(--bg)" stroke="var(--gold)" stroke-width="5"/>
+          <path d="M360 460 L400 460 L380 500 Z" fill="var(--bg)" stroke="var(--gold)" stroke-width="4"/>
+          <path d="M300 540 L310 600 L330 560 L345 610 L365 570 L385 615 L405 570 L425 610 L440 560 L460 600 L470 540 Z" fill="var(--bg)" stroke="var(--gold)" stroke-width="5"/>
+        </g>
+        <g stroke="var(--accent-bright)" stroke-width="5" fill="none" opacity="0.85">
+          <path d="M380 200 L380 170 M380 200 L410 180 M380 200 L350 180 M380 200 L415 210 M380 200 L345 210"/>
+          <path d="M380 670 L380 700 M380 670 L410 690 M380 670 L350 690 M380 670 L415 660 M380 670 L345 660"/>
+        </g>
+        <g fill="var(--gold-bright)" font-family="Cinzel, serif" font-weight="900" text-anchor="middle">
+          <text x="380" y="360" font-size="64" letter-spacing="8" stroke="var(--accent-bright)" stroke-width="1.5">DOOM</text>
+          <text x="380" y="425" font-size="52" letter-spacing="12" stroke="var(--accent-bright)" stroke-width="1.2">SHOP</text>
+        </g>
+        <text x="380" y="735" fill="var(--gold)" font-family="Cinzel, serif" font-weight="700" font-size="28" letter-spacing="18" text-anchor="middle">RECORDS</text>
+      </svg>
+    </div>
+
+    <h1>Генератор ников</h1>
+    <p class="subtitle">lurkaz · phonk · memphis · анонимный импульс</p>
+  </header>
+
+  <!-- THEME SWITCHER -->
+  <div class="theme-switcher">
+    <button class="theme-btn active" data-theme-btn="gothic">
+      <span class="swatch" style="background:#b91c1c"></span> GOTHIC
+    </button>
+    <button class="theme-btn" data-theme-btn="material">
+      <span class="swatch" style="background:#0a84ff"></span> MATERIAL
+    </button>
+    <button class="theme-btn" data-theme-btn="doomshop">
+      <span class="swatch" style="background:#ff6b00"></span> DOOMSHOP
+    </button>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="liquid-glass controls-card">
+    <span class="section-label">Стиль ника</span>
+    <div class="style-grid" id="styleGrid">
+      <div class="style-chip active" data-style="lurk"><span class="glyph">🕷</span> LURK</div>
+      <div class="style-chip" data-style="kreep"><span class="glyph">👁</span> KREEP</div>
+      <div class="style-chip" data-style="mud"><span class="glyph">🜃</span> MUD</div>
+      <div class="style-chip" data-style="phonk"><span class="glyph">🎧</span> PHONK</div>
+      <div class="style-chip" data-style="terror"><span class="glyph">☠</span> TERROR</div>
+      <div class="style-chip" data-style="tapes"><span class="glyph">📼</span> TAPES</div>
+      <div class="style-chip" data-style="audiomakers"><span class="glyph">🎛</span> AUDIOMAKERS</div>
+    </div>
+
+    <span class="section-label">Длина ника</span>
+    <div class="length-control">
+      <label for="lengthSlider">Символов</label>
+      <input type="range" id="lengthSlider" min="5" max="24" value="12">
+      <span class="length-value" id="lengthValue">12</span>
+    </div>
+
+    <span class="section-label">Шрифт ника</span>
+    <div class="font-grid" id="fontGrid">
+      <div class="font-chip active" data-font="blackletter">
+        <span class="preview" style="font-family:'UnifrakturCook', serif">Ник</span>
+        <span class="font-name">Blackletter</span>
+      </div>
+      <div class="font-chip" data-font="cinzel">
+        <span class="preview" style="font-family:'Cinzel', serif">Ник</span>
+        <span class="font-name">Cinzel</span>
+      </div>
+      <div class="font-chip" data-font="russo">
+        <span class="preview" style="font-family:'Russo One', sans-serif">Ник</span>
+        <span class="font-name">Russo One</span>
+      </div>
+      <div class="font-chip" data-font="playfair">
+        <span class="preview" style="font-family:'Playfair Display', serif">Ник</span>
+        <span class="font-name">Playfair</span>
+      </div>
+      <div class="font-chip" data-font="marck">
+        <span class="preview" style="font-family:'Marck Script', cursive">Ник</span>
+        <span class="font-name">Marck Script</span>
+      </div>
+      <div class="font-chip" data-font="oswald">
+        <span class="preview" style="font-family:'Oswald', sans-serif">Ник</span>
+        <span class="font-name">Oswald</span>
+      </div>
+    </div>
+
+    <span class="section-label">Украшения</span>
+    <div class="toggle-row">
+      <span class="toggle-label">Декораторы (символы)</span>
+      <div class="toggle on" id="toggleDecor"></div>
+    </div>
+    <div class="toggle-row">
+      <span class="toggle-label">Цифры в конце (95, 99, 97…)</span>
+      <div class="toggle on" id="toggleNumbers"></div>
+    </div>
+    <div class="toggle-row">
+      <span class="toggle-label">Лит-спик (l33t: 0,1,3,4,7)</span>
+      <div class="toggle" id="toggleLeet"></div>
+    </div>
+
+    <button class="btn" id="generateBtn">✦ Сгенерировать ✦</button>
+  </div>
+
+  <!-- RESULT -->
+  <div class="liquid-glass result-card">
+    <div class="result-nick" id="resultNick">Нажми «Сгенерировать»</div>
+    <div class="result-hint" id="resultHint">Кликни по нику, чтобы скопировать</div>
+    <div class="copy-toast" id="copyToast">Скопировано ✦</div>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="liquid-glass history-card">
+    <span class="section-label">История</span>
+    <div class="history-list" id="historyList">
+      <div class="history-empty">Пока пусто — сгенерируй первый ник</div>
+    </div>
+  </div>
+
+  <footer>
+    NICKFORGE <span class="sep">✦</span> Liquid Glass <span class="sep">✦</span> Works Offline
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   DATABASE — Lurkaz + Phonk
+   ============================================================ */
+const LURKAZ_DB = [
+  "lurkaz","crawl cold","kreep terror","mudmxne","maim tape","slashcut","tomb95",
+  "crawl tapes","abyss raw","baykill","curse97","wornkid","coffincut","pitplay",
+  "deadspill","hexed tapes","dread99","ashz","slumout","filth set","locrawl",
+  "sina","tar97","dreaddrop","dirt dark","curse phonk","slywalk","worn98",
+  "curse grim","nightout","skullkill","static tape","ghost horror","woundmane",
+  "shadowplay","locofade","poisonplay","wornkill","ice97","gnawcrawl","wolfup",
+  "humspill","muddrop","dead memphis","dev1l3y","hell klik","kreepsnap","knife97",
+  "mono one","sick rec","voidsnap","smokeslay","south dub","wirem4ne","worncrawl",
+  "dusta","dust terror","voidspill","stalk kill","cursecrawl","gutterkid","abyssrot",
+  "shreddrag","b3astey","psycho cult","fog terror","doomdrop","ill phonk","gnaw one",
+  "demon99","mistslay","illspill","b1t313","blazem4ne","lost set","rustfade",
+  "curse99","northmane","le4ny","hissfade","mad grim","worn95","bl4cky","lean94",
+  "noise99","loco96","cryptic memphis","ghost cold","rotdown","numbdrop","pit dark",
+  "charkid","dopei3e","morgue95","blightwalk","morguework","frost cult","cobra96",
+  "stab set","skull94","prowl phonk","deathwork","voidcrawl","leadz","lost cold",
+  "houndz","psycho98","doom98","lonemane","scarout","creep deck","feral dead",
+  "scorchsnap","blaze tapes","mud horror","krush dark","stab raw","gr1t1ee",
+  "prowl clique","coffinout","cinderdown","kreep94","biteburn","shade cult",
+  "sick dark","plague one","filth clique","ice hex","hellaz","shred horror",
+  "fangplay","creep void","emberout","char98","r4ty","warp tapes","fume96",
+  "noisespill","scorch98","hollowdown","hoodrot","urn3y","coffin cold","h0ll0w1e",
+  "beast gang","chillslay","bogdrop","stab rec","pitmind","stashwork","westa",
+  "mud clique","smokea","corpseup","bleak cold","plugrot","spikeout","stalkcut",
+  "shade phonk","chopfade","toxic dub","scorch94","kreepm4ne","feralslay","devil94",
+  "straydrag","scorch97","corpse dub","feral tapes","death raw","lokill","hell raw",
+  "shade dub","poisonaz","sin dark","cutm4ne","dustspill","cinder tapes","leandrag",
+  "smoke memphis","kreep hex","ratdrop","sparkdown","hounddrag","dust cult","crow94",
+  "sizzurpfade","leakup","r4vensh133","mist terror","ruin96","drainout","slaydrop",
+  "rot phonk","hollow horror","scar95","dripsnap","crawlspill","leadi3","leak98",
+  "raw terror","r0tt3r13","sinfade","shadowdown","ashwalk","cursemane","coffin1e",
+  "prowl rec","cinderplay","acidfade","b4yy","oozemind","vilecrawl","humplay",
+  "wornie3","emptywork","cryptmane","leakdrag","sawkid","empty void","deck99",
+  "stray klik","rotter98","slum98","blightplay","tarsnap","north rec","stalk grim",
+  "hexz","shred dub","cryptspill","sizzurpburn","hex98","cursekill","stalk void",
+  "grave98","hellspill","empty one","gutter rec","psychoup","chop rec","iron dub",
+  "sewerz","psycho96","sneak tapes","analogup","beastz","abyssslay","burnt3y",
+  "biteplay","razora","kreepwork","kn1fey","spike94","scarslay","tomb set",
+  "scorch95","urnwalk","void97","grim3sh133","shadeplay","ash terror","dripup",
+  "woundkid","dirtsnap","smokedrag","bonemane","hollowwalk","chill rec","krush memphis",
+  "tombdrag","scummind","cruelcut","beast99","vile set","hexedslay","dopework",
+  "dope tape","razor97","corpse memphis","chill hex","scumfade","skull kill",
+  "blade dub","ill97","empty94","rust cold","rogue tape","ironmind","hex cold",
+  "coast dub","eastplay","chopmxne","bog96","viperkill","dreada","w0lfy","dead3y",
+  "scarwork","muddy tape","rot98","coastwork","cut mob","str3et3y","hell rec",
+  "tapedown","scorch96","analogdrag","grave terror","bleedfade","sneakfade","sluma",
+  "talon deck","bleedspill","cinderz","bit3sh1ee","wild one","sinaz","scorch3y",
+  "cold raw","acida","pale hex","sneakz","warpa","wreckfade","marsh deck","feral96",
+  "glitch one","crawl gang","wickedz","gash dead","r04chsh133","krushwalk","northaz",
+  "stabspill","dubdrop","s3w3r1e","dirtmind","rat98","curse raw","pit tapes",
+  "coffin terror","doom96","shredplay","westmane","glitch97","frostaz","rotfade",
+  "clawslay","smashslay","shadow one","rogue cult","st33l1e3","kill horror","hoodfade",
+  "marshaz","worn dub","sp1ll13","h3lly","fum3133","block tape","lurk clique",
+  "vilekid","decayz","southa","decay terror","4xeshiee","loneburn","bleak cult",
+  "scorchdrag","scorchup","taperot","sick97","voidm4ne","sawspill","t4p313",
+  "prowl kill","memphis one","eastout","maim hex","chrome rec","slumz","dopeplay",
+  "ruin gang","rusty","glitchrot","slimeplay","helldrag","black94","shadow terror",
+  "hellrot","alleya","lone void","bloodspill","fogsh1ee","sinz","black cult",
+  "coffinup","westup","cutslay","murk13e","swampkill","locokid","blood deck",
+  "decay raw","jinx gang","shadea","vilework","kreep cult","roguedown","charaz",
+  "koldmxne","emb3r13","evilwalk","haze98","razor95","black98","ember99","h0und1ee",
+  "dreadout","sw4mp1e3","sh4dey","evilkill","chop gang","roguewalk","sl4yy",
+  "frost99","pit hex","gash rec","dubsnap","ember tapes","bayaz","lonedown",
+  "skullslay","chrome96","nail95","sizzurpmane","statickill","wirewalk","alley98",
+  "shadowdrag","shred phonk","memphisi3","ghostwalk","psychoslay","vile gang",
+  "bleakburn","sin tape","ruin97","kreep97","slash99","darkshi3e","sawburn",
+  "psycho tape","skulkdown","sick memphis","guttercut","fog gang","mistplay",
+  "stabwork","night tape","sick set","bonekid","numb1e","dra1nsh13e","prowl98",
+  "hazeaz","axecrawl","southmane","chill98","4byss1ee","st4by","haze cold",
+  "lurk13e","slyup","steelwalk","fang96","pale klik","deathdrop","brass deck",
+  "brassout","numb dark","mudz","skulkdrop","stabaz","gravedrag","cinder95",
+  "gritsnap","jinxcut","ratdown","knifecut","c0braey","fogplay","sm0ke1e","gritkid",
+  "dopedrag","woundspill","ruinaz","numb13e","sewerdrag","chill grim","creepdrag",
+  "razorcut","kreepcrawl","cut terror","gravekill","gash one","buzzcrawl",
+  "empty horror","smash clique","eastslay","mono95","fangkid","bog94","chardown",
+  "demona","rawmind","haze96","ghostdrop","knifedown","mold dub","dreadaz","reel dub",
+  "ill clique","numbburn","grave mob","acid rec","glitch deck","fiend95","northplay",
+  "pit klik","loco dead","slya","murk clique","razorup","rogue phonk","morguerot",
+  "dirt94","kold set","t4pey","murkburn","corpse dark","demon klik","bat95",
+  "dread dead","h00dy","sly99","wicked deck","memphisslay","s1ni3e","maim99",
+  "hollow cold","urndrag","cinder94","curse1e","cold gang","lostkill","chainmane",
+  "ashy deck","acidup","ruin94","d1rtey","gashz","dripmind","t4rey","cruel99",
+  "bogm4ne","hell tape","ch41nsh13e","murk99","knifekid","cold horror","bleak clique",
+  "gutter94","ice void","blazesnap","slashmane","p1t1ee","wild95","urn98","pale kill",
+  "vileburn","slime hex","sizzurpplay","oozeout","sizzurpspill","dub94","sp1d3rshie3",
+  "shadowsnap","hollowburn","slash clique","slywork","slime memphis","smoke raw",
+  "wreck97","crow97","rawup","cryptkid","ruinrot","spillm4ne","roachkid","urnaz",
+  "decaykill","fiendout","chrome tape","chill set","prowl95","irona","palewalk",
+  "grimeslay","beastslay","cinder tape","loz","rust99","swamp deck","monofade",
+  "crypt94","lost grim","spilldown","razor dub","lost dark","crustfade","chainup",
+  "clawmane","hookkid","lon3i3e","spill97","smoke grim","fog clique","k0ld13e",
+  "grimwalk","numbwork","lurk1e","dreadmind","scumaz","ashyaz","void99","shadowz",
+  "charmane","icemane","hollow99","blightm4ne","deathfade","draina","crypty",
+  "cruelup","kill memphis","sp4rky","sickwalk","gritmxne","prowlwork","glitch1e3",
+  "lo133","shade97","bladez","noise tape","drain97","eastwalk","southmxne","east99",
+  "bleak97","axeup","evil94","grit tapes","marshspill","scar97","demon raw",
+  "spike dub","bleakmane","nail rec","loco raw","lurk cult","slimespill","straymane",
+  "scum97","w3stey","numb tapes","tomb kill","psycho dub","f4ngey","spillburn",
+  "doom tape","sick void","ill96","iron tape","mist memphis","bite94","filthfade",
+  "fang deck","sawwork","mono99","grimaz","sp1ll1e3","fiendz","voidmxne","muddyie3",
+  "coffinmane","urnsnap","slashup","westcrawl","spikekill","l3ansh1e3","mad deck",
+  "south98","slashdrop","fog grim","stabdown","cobraaz","emptywalk","jinx94",
+  "deadkill","ash deck","houndm4ne","morguecut","morgue kill","lo98","h3xey",
+  "clawdrag","vileup","tomb one","cold grim","sneakdown","ruinplay","hellkill",
+  "demonspill","cryptic tape","maimcut","hiss95","f3ralie","static dub","plaguem4ne",
+  "sickcut","fumemind","sawplay","houndslay","spider95","kreepmxne","talon one",
+  "murk1e","corpse cold","hexed96","alleyaz","slime dark","loco tape","straym4ne",
+  "pale95","creepdown","baycrawl","noiseout","ironsnap","dope tapes","glitch3y",
+  "shadow cult","mad95","bitem4ne","vipermane","strayburn","rust1e","shadow dark",
+  "sootslay","decaymxne","charsnap","coffin dead","houndsnap","spiderm4ne","northslay",
+  "4shy133","chainrot","chain deck","mist phonk","gnaw94","muddycut","lead one",
+  "rustmxne","dreadfade","prowl tapes","fogdrop","jinxkid","burntaz","kold95",
+  "cold97","slime dub","maim set","chillrot","gashi3e","f4ngy","stab95","tomb tapes",
+  "fangcut","buzz95","feral cold","kold99","moldplay","killmane","krush tapes",
+  "maim dub","crowfade","trapdrag","locokill","cruel phonk","cinderspill","tombaz",
+  "slay raw","rust phonk","ashy97","ch4rshiee","fiend klik","ironkill","dirt rec",
+  "slash97","grim clique","sp1der3y","murk96","lurkmane","venomkill","morguemane",
+  "smoke clique","noiseslay","skullm4ne","noisecut","s1ni3","icekill","slummind",
+  "leanrot","hookdown","spider deck","kill dead","prowlup","tomb98","sizzurpwork",
+  "rawz","knifemind","razordrag","shreda","spillsh1e3","batout","poisonmind",
+  "ice dead","shadework","lone cold","memphiswork","sm0g3y","grim tape","lostcut",
+  "hummxne","hollowsnap","iceout","ratcut","viperfade","ghost one","kill cult",
+  "leak rec","d34dshi3e","rogue rec","skulkslay","wild terror","woundout","knife96",
+  "talonmxne","memphis98","south one","marsh96","cha1ney","scara","burnt99",
+  "raven94","maim gang","gnaw97","swampplay","evil phonk","humfade","spiderout",
+  "sly rec","slay void","black3y","killspill","slymane","rotspill","lead99",
+  "beast kill","houndmane","hookrot","reelspill","ruinburn","stash99","sick deck",
+  "jinxmxne","slum99","fog99","creepmxne","wildaz","drainfade","crypt deck",
+  "hazemxne","dubslay","tapeshie3","crustz","plugz","dub133","cryptsnap","ashdown",
+  "skullie3","dirtz","stalk rec","coffin cult","mold97","viper one","murk phonk",
+  "chillup","talon tape","abyssout","bitecrawl","rot94","slashkid","kreep void",
+  "fog deck","feralmxne","mudup","bl1ght3y","mada","sewerm4ne","stabfade","leaka",
+  "smash klik","saw tape","lostwalk","razorm4ne","chromeplay","hazewalk","illdown",
+  "kreepkill","ravena","rust rec","venom dub","chainmind","ch0pey","moldmxne",
+  "ch4iniee","nightkid","coffin one","swampkid","nail tape","coffinspill","mudrot",
+  "grim cult","stab grim","hex mob","coastkill","crawlkid","smokecut","cruelmxne",
+  "t4r1e3","crustwork","axe95","axeslay","vile cold","dustsnap","rot deck",
+  "evil clique","lost97","reelsnap","crust1e","hookm4ne","m0nosh13e","dust dead",
+  "pitmane","ravenwork","rotmane","hookup","sizzurp94","death cold","decay95",
+  "noisesnap","loco99","krush3y","chillcut","grimeaz","scarkill","blackfade",
+  "fog97","bleak terror","wound one","ruindrop","doom deck","slum tape","madwork",
+  "humcut","grimslay","morgue96","mold tapes","emptydown","alleymind","sewera",
+  "southburn","hood tapes","stalkfade","crypticmane","death horror","skulk tape",
+  "dreadkid"
+];
+
+const PHONK_DB = [
+  "agramane","slasha","one tapes","d4shiee","koldmane","vilemane","dreadmane",
+  "cruelmane","grimmane","bleakmane","voidmane","hexmane","rotmane","slymane",
+  "rawmane","murkmane","scummane","hazemane","cryptmane","ashmane","rustmane",
+  "filthmane","numbmane","gravemane","bluntcut","skulldrag","knifework","necksnap",
+  "bloodspill","sawblade","riptide","gashout","slitwrist","hackjob","cleava",
+  "gutted","maimz","stabba","scarface","choppaz","bleeda","shredda","krusha",
+  "mutila","two tapes","raw tapes","dead tapes","dub tapes","lo tapes","hiss tapes",
+  "mono tapes","wrecked tapes","memphis tapes","crust tapes","deck one","side b",
+  "tape deck","cassette94","dubplate","analog rot","worn tape","static rec",
+  "bootleg one","tapedeckz","k1llshiee","sl4shiee","cr4shiee","m4shiee","tr4shiee",
+  "b4shiee","g4shiee","sm4shiee","fl4shiee","sp1lliee","ch1lliee","dr1lliee",
+  "k1llaz","m4ne","v01d","r0tt3n","gh0st1e","sk1llz","d34th","bl4d3","kreepwalk",
+  "deadendz","nightcrawl","alleyway","backstreet","gutterkid","muddycup","smokeout",
+  "ashvault","coldblock","graveyardz","doomwalk","shadowplay","wickedmind",
+  "darkalley","lowlifez","streetrot","dirtnap","blackoutz","sinisterone",
+  "koldmxne","vilemxne","dreadmxne","cruelmxne","grimmxne","bleakmxne","voidmxne",
+  "hexmxne","rotmxne","slymxne","rawmxne","murkmxne","scummxne","hazemxne",
+  "cryptmxne","ashmxne","rustmxne","filthmxne","numbmxne","gravemxne","kreepmxne",
+  "slashmxne","killmxne","deadmxne","ghostmxne","evilmxne","sickmxne","darkmxne",
+  "lostmxne","lonewxne","frostmxne","ironmxne","acidmxne","mudmxne","fogmxne",
+  "dustmxne","ashy tapes","muddy tapes","ghost tapes","evil tapes","sick tapes",
+  "dark tapes","lost tapes","lone tapes","frost tapes","iron tapes","acid tapes",
+  "fog tapes","dust tapes","grave tapes","crypt tapes","skull tapes","bone tapes",
+  "blood tapes","rot tapes","hex tapes","void tapes","doom tapes","hell tapes",
+  "sin tapes","cult tapes","kill tapes","slash tapes","chop tapes","cut tapes",
+  "stab tapes","saw tapes","axe tapes","rust tapes","dirt tapes","slum tapes",
+  "hood tapes","street tapes","alley tapes","block tapes","south tapes","north tapes",
+  "east tapes","west tapes","bay tapes","coast tapes","swamp tapes","marsh tapes",
+  "bog tapes","pit tapes","sewer tapes","drain tapes","leak tapes","drip tapes",
+  "spill tapes","ooze tapes","slime tapes","mold tapes","crust tapes","char tapes",
+  "soot tapes","smoke tapes","fume tapes","haze tapes","mist tapes","smog tapes",
+  "chill tapes","cold tapes","ice tapes","bleak tapes","grim tapes","dread tapes",
+  "fear tapes","scare tapes","curse tapes","jinx tapes","omen tapes","doom94",
+  "doom95","doom96","doom97","doom98","doom99","hell94","hell95","hell96","hell97",
+  "hell98","hell99","kill94","kill95","kill96","kill97","kill98","kill99","dead94",
+  "dead95","dead96","dead97","dead98","dead99","void94","void95","void96","void97",
+  "void98","void99","crypt94","crypt95","crypt96","crypt97","crypt98","crypt99",
+  "grave94","grave95","grave96","grave97","grave98","grave99","skull94","skull95",
+  "skull96","skull97","skull98","skull99","ghost94","ghost95","ghost96","ghost97",
+  "ghost98","ghost99","memphis94","memphis95","memphis96","memphis97","memphis98",
+  "memphis99","phonk94","phonk95","phonk96","phonk97","phonk98","phonk99","tape94",
+  "tape95","tape96","tape97","tape98","tape99","deck94","deck95","deck96","deck97",
+  "deck98","deck99","dub94","dub95","dub96","dub97","dub98","dub99","sl4sh1e",
+  "k1ll1e","d34d1e","gh0st1e","cr33p1e","kr33p1e","sk1ll1e","ch1ll1e","sp1ll1e",
+  "dr1ll1e","gr1m1e","v1l31e","r0t1e","h3x1e","v01d1e","d00m1e","h3ll1e","s1n1e",
+  "r4w1e","m4d1e","s4d1e","b4d1e","l0w1e","sl0w1e","c0ld1e","d4rk1e","l0st1e",
+  "l0n31e","s1ck1e","w34k1e","fr34k1e","sn34k1e","sp34k1e","bl34k1e","cr34k1e",
+  "str34k1e","br34k1e","wr34k1e","sh4d1e","bl4d1e","f4d1e","m4d31e","w4d1e",
+  "j4d1e","sp4d1e","tr4d1e","gr4d1e","sl4v1e","gr4v1e","br4v1e","cr4v1e","sh4v1e",
+  "w4v1e","c4v1e","r4v1e","s4v1e","p4v1e","n4v1e","kn4v1e","st4v1e","bluntmane",
+  "skulldust","knifecut","neckrot","bloodrust","sawdust","ripcut","gashcut",
+  "slitcut","hackcut","cleavecut","gutcut","maimcut","stabcut","scarcut","chopcut",
+  "bleedcut","shredcut","krushcut","mutilacut","kreepcut","deadcut","nightcut",
+  "alleycut","backcut","guttercut","muddycut","smokecut","ashcut","coldcut",
+  "gravecut","doomcut","shadowcut","wickedcut","darkcut","lowcut","streetcut",
+  "dirtcut","blackcut","sinistercut","lurkcut","crawlcut","abyssalcut","baycut",
+  "cursecut","worncut","coffincut","pitcut","hexcut","dreadcut","slumcut","filthcut",
+  "locut","tarcut","slycut","skullslay","staticslay","ghostslay","woundslay",
+  "shadowslay","locoslay","poisonslay","wornslay","iceslay","gnawslay","wolfslay",
+  "humslay","mudslay","deadslay","devilslay","hellslay","kreepslay","knifeslay",
+  "monoslay","sickslay","voidslay","smokeslay","southslay","wireslay","dustslay",
+  "stalkslay","curseslay","gutterslay","abyssslay","shredslay","beastslay",
+  "psychoslay","fogslay","doomslay","illslay","gnawkill","demonkill","mistkill",
+  "illkill","bitekill","blazekill","lostkill","rustkill","cursekill","northkill",
+  "leankill","hisskill","madkill","wornkill","blackkill","noisekill","locokill",
+  "cryptkill","ghostkill","rotkill","numbkill","pitkill","charkill","dopekill",
+  "morguekill","blightkill","frostkill","cobrakill","stabkill","skullkill",
+  "prowlkill","deathkill","voidkill","leadkill","houndkill","psychokill","doomkill",
+  "lonekill","scarkill","creepkill","feralkill","scorchkill","blazewalk","mudwalk",
+  "krushwalk","stabwalk","gritwalk","prowlwalk","coffinwalk","cinderwalk","kreepwalk",
+  "bitewalk","shadewalk","sickwalk","plaguewalk","filthwalk","icewalk","hellwalk",
+  "shredwalk","fangwalk","creepwalk","emberwalk","charwalk","ratwalk","warpwalk",
+  "fumewalk","noisewalk","scorchwalk","hollowwalk","hoodwalk","urnwalk","beastwalk",
+  "chillwalk","bogwalk","pitwalk","stashwalk","westwalk","muddywalk","smokewalk",
+  "corpsewalk","bleakwalk","plugwalk","spikewalk","stalkwalk","chopwalk","toxicwalk",
+  "feralwalk","devilwalk","straywalk","deathwalk","lokid","hellkid","shadekid",
+  "poisonkid","sinkid","cutkid","dustkid","cinderkid","leankid","smokekid",
+  "kreepkid","ratkid","sparkkid","houndkid","crowkid","sizzurpkid","leakid",
+  "ravenkid","mistkid","ruinkid","drainkid","slaykid","rotkid","hollowkid",
+  "scarkid","dripkid","crawlkid","leadkid","rawkid","rotterkid","shadowkid",
+  "ashkid","cursekid","coffinkid","prowlkid","acidkid","baykid","oozekid","vilekid",
+  "humkid","wornkid","emptykid","cryptkid","sawkid","deckkid","straykid","slumkid",
+  "blightkid","tarkid","northkid","stalkkid","hexkid","shredkid","sizzurpdrop",
+  "hexdrop","cursedrop","stalkdrop","gravedrop","helldrop","emptydrop","gutterdrop",
+  "psychodrop","chopdrop","irondrop","sewerdrop","sneakdrop","analogdrop",
+  "beastdrop","abyssdrop","burntdrop","bitedrop","razordrop","kreepdrop","knifedrop",
+  "spikedrop","scardrop","tombdrop","scorchdrop","urndrop","voiddrop","grimdrop",
+  "shadedrop","ashdrop","dripdrop","wounddrop","dirtdrop","smokedrop","bonedrop",
+  "hollowdrop","chilldrop","krushdrop","scumdrop","crueldrop","viledrop","dopedrop",
+  "corpsedrop","bladedrop","illdrop","rustdrop","roguedrop","hexdrag","coastdrag",
+  "eastdrag","chopdrag","bogdrag","viperdrag","dreaddrag","wolfdrag","deaddrag",
+  "scardrag","muddydrag","rotdrag","cutdrag","streetdrag","helldrag","tapedrag",
+  "scorchdrag","gravedrag","bleeddrag","sneakdrag","slumdrag","talondrag",
+  "cinderdrag","wilddrag","sindrag","colddrag","aciddrag","paledrag","warpdrag",
+  "wreckdrag","marshdrag","feraldrag","glitchdrag","crawldrag","wickeddrag",
+  "gashdrag","roachdrag","krushdrag","northdrag","stabdrag","dubdrag","sewerdrag",
+  "dirtdrag","ratdrag","cursedrag","pitdrag","coffindrag","doomdrag","shreddrag",
+  "westdrag","frostfade","rotfade","clawfade","smashfade","shadowfade","roguefade",
+  "steelfade","killfade","hoodfade","marshfade","wornfade","spillfade","hellfade",
+  "fumefade","blockfade","lurkfade","vilefade","decayfade","southfade","axefade",
+  "lonefade","bleakfade","scorchfade","tapefade","sickfade","voidfade","sawfade",
+  "prowlfade","memphisfade","eastfade","maimfade","chromefade","slumfade","dopefade",
+  "ruinfade","rustfade","glitchfade","slimefade","blackfade","alleyfade","bloodfade",
+  "fogfade","sinfade","coffinwrap","westwrap","cutwrap","murkwrap","swampwrap",
+  "locowrap","decaywrap","jinxwrap","shadewrap","vilewrap","kreepwrap","roguewrap",
+  "charwrap","koldwrap","emberwrap","evilwrap","hazewrap","razorwrap","houndwrap",
+  "dreadwrap","swamprec","shaderec","evilrec","choprec","roguerec","slayrec",
+  "frostrec","pitrec","gashrec","dubrec","emberrec","bayrec","lonerec","skullrec",
+  "chromerec","nailrec","sizzurprec","staticrec","wirerec","alleyrec","shadowrec",
+  "shredrec","memphisrec","ghostrec","psychorec","vilerec","bleakrec","sinrec",
+  "ruinrec","kreeprec","slashrec","darkrec","sawrec","skulkrec","sickrec",
+  "gutterrec","fogrec","mistrec","stabrec","nightrec","bonerec","numbrec",
+  "drainrec","prowlrec","hazerec","axerec","southrec","chillrec","abyssrec",
+  "lurkrec","slyrec","steelrec","fangrec","palerec","deathrec","brassrec","mudrec",
+  "gritrec","jinxrec","ratrec","kniferec","cobrarec","smokerec","doperec",
+  "woundrec","sewerrec","creeprec","razorclique","kreepclique","graveclique",
+  "gashclique","buzzclique","emptyclique","smashclique","eastclique","monoclique",
+  "fangclique","bogclique","charclique","demonclique","rawclique","hazeclique",
+  "ghostclique","knifeclique","moldclique","dreadclique","reelclique","illclique",
+  "numbclique","acidclique","glitchclique","fiendclique","northclique","pitclique",
+  "lococlique","slyclique","murkclique","rogueclique","morgueclique","dirtclique",
+  "koldclique","tapemob","murkmob","corpsemob","demonmob","batmob","dreadmob",
+  "hoodmob","slymob","wickedmob","memphismob","sinmob","maimmob","hollowmob",
+  "urnmob","cindermob","cursemob","coldmob","lostmob","chainmob","ashymob",
+  "acidmob","ruinmob","dirtmob","gashmob","dripmob","tarmob","cruelmob","bogmob",
+  "hellmob","murkcult","knifecult","coldcult","bleakcult","guttercult","icecult",
+  "blazecult","slashcult","pitcult","wildcult","urncult","palecult","vilecult",
+  "slimecult","sizzurpcult","oozecult","dubcult","spidercult","shadowcult",
+  "hollowcult","slycult","smokecult","wreckcult","crowcult","rawcult","cryptcult",
+  "ruincult","spillcult","roachcult","decaycult","fiendcult","chromecult","chillcult",
+  "prowlcult","ironcult","grimecult","beastcult","cindercult","locult","rustcult",
+  "swampcult","monocult","lostcult","crustcult","chaincult","clawcult","hookcult",
+  "lonecult","fogcult","koldcult","grimcult","numbcult","lurkcult","dreadcult",
+  "scumcult","ashycult","voidcult","charcult","blightcult","deathcult","draincult",
+  "cruelcult","killcult","sparkcult","sickcult","gritcult","glitchcult","shadecult",
+  "bladecult","noisecult","eastcult","southcult","axecult","evilcult","marshcult",
+  "scarcult","demoncult","spikecult","nailcult","lococult","straycult","westcult",
+  "tombcult","psychocult","fangcult","doomcult","mistcult","bitecult","filthcult",
+  "sawcult","muddycult","coffincult","leancult","madcult","stabcult","cobracult",
+  "emptycult","jinxcult","deadcult","ashcult","houndcult","morguecult","vilecult",
+  "sneakcult","hellcult","maimcult","hisscult","feralcult","staticcult","plaguecult",
+  "fumecult","taloncult","corpsecult","hexedcult","alleycult","creepcult","baycult",
+  "dopecult","vipercult","sootcult","northcult","gnawcult","leadcult","burntcult",
+  "gashcult","buzzcult","moldcult","krushcult","crowcult","trapcult","slaycult",
+  "dirtcult","venomcult","skullcult","slumcult","razorcult","shredcult","batcult",
+  "poisoncult","memphiscult","smogcult","humcult","ratcult","ghostcult","leakcult",
+  "roguecult","skulkcult","wildcult","woundcult","ravencult","blackcult","rotcult",
+  "beastcult","reelcult","stashcult","hazecult","tapecult","plugcult","stalkcult",
+  "abysscult","mudcult","sewercult","smashcult","illcult","chopcult","nightcult",
+  "crawlcult","tarcult","dustcult","hoodcult","crypticcult"
+];
+
+const NICK_DB = LURKAZ_DB.concat(PHONK_DB);
+
+/* ============================================================
+   STYLE KEYWORDS
+   ============================================================ */
+const STYLE_KEYWORDS = {
+  lurk:   ["lurk","crawl","sly","prowl","sneak","stalk","creep","watch","ghost","shadow","walk","down","hollow","empty","silent","quiet"],
+  kreep:  ["kreep","creep","terror","horror","dread","fear","scare","haunt","ghoul","spook","panic","psycho","mane","kid"],
+  mud:    ["mud","mold","rot","slime","slum","filth","dirt","gutter","sewer","swamp","bog","marsh","ooze","crust","scum","rust","tar","ash","dust"],
+  phonk:  ["phonk","memphis","dub","tapes","tape","deck","rec","set","clique","gang","mob","cult","one","step","beat","bass"],
+  terror: ["terror","horror","kill","dead","death","grave","tomb","coffin","corpse","morgue","skull","bone","blood","gash","wound","scar"],
+  tapes:  ["tape","tapes","deck","rec","set","analog","chrome","static","noise","hiss","hum","loop","reel","reels","vibe"],
+  audiomakers: ["mane","mxne","m4ne","tape","tapes","mate","slasha","phonk","wave","beat","mix","track","bass","drum"]
+};
+
+/* ============================================================
+   AUDIOMAKERS
+   ============================================================ */
+const AUDIOMAKERS_PREFIXES = ["Mane", "Tapes", "Mate", "Slasha", "Phonk"];
+const AUDIOMAKERS_SUFFIXES = [
+  "wave","beat","track","mix","drop","bass","drum","loop","sample","tape",
+  "deck","vinyl","static","noise","echo","reverb","delay","fade","cut","spin",
+  "flow","ride","pump","bounce","groove","vibe","mood","tone","pitch","low",
+  "high","deep","loud","soft","raw","wet","dry","warm","cold","808","909",
+  "303","404","void","zone","grid","core","star","moon","night","dawn","dusk",
+  "smoke","haze","fog","glow","shade","flash","spark","blade","knife","scar",
+  "rip","tear","burn","melt","drift"
+];
+
+function generateAudiomaker(length) {
+  const p = rand(AUDIOMAKERS_PREFIXES);
+  let s = rand(AUDIOMAKERS_SUFFIXES);
+  let nick = p + s;
+  if (nick.length < length - 2) nick += rand(AUDIOMAKERS_SUFFIXES);
+  if (Math.random() < 0.25) nick += Math.floor(Math.random() * 99);
+  if (nick.length > length + 2) nick = nick.slice(0, length);
+  return capitalize(nick);
+}
+
+/* ============================================================
+   DECORATORS
+   ============================================================ */
+const GOTHIC_DECORATORS = [
+  "✦", "✧", "☠", "†", "‡", "⚰", "🜃", "☾", "☽", "✟", "✠",
+  "❖", "◈", "◉", "◎", "✶", "✷", "⚔", "🗡", "🕯", "🦇", "🕷",
+  "🕸", "⚱", "☥", "⛧", "♱", "⸸", "✝", "☨"
+];
+
+const AUDIO_DECORATORS = ["🎧","🎵","🎶","🔊","📼","💿","🎚","🎛","⚡","✦","✧","◈","❖","♫","♪","♬"];
+
+/* ============================================================
+   L33T
+   ============================================================ */
+const LEET_MAP = {
+  "a": ["4", "@"], "e": ["3"], "i": ["1", "!"], "o": ["0"],
+  "s": ["5", "$"], "t": ["7"], "l": ["1"], "g": ["9"], "b": ["8"]
+};
+
+function leetify(str) {
+  return str.split("").map(ch => {
+    const lower = ch.toLowerCase();
+    if (LEET_MAP[lower] && Math.random() < 0.55) return rand(LEET_MAP[lower]);
+    return ch;
+  }).join("");
+}
+
+/* ============================================================
+   FONTS
+   ============================================================ */
+const FONT_MAP = {
+  blackletter: "'UnifrakturCook', 'Cinzel', serif",
+  cinzel: "'Cinzel', 'IM Fell English SC', serif",
+  russo: "'Russo One', sans-serif",
+  playfair: "'Playfair Display', serif",
+  marck: "'Marck Script', cursive",
+  oswald: "'Oswald', sans-serif"
+};
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const state = {
+  style: "lurk",
+  length: 12,
+  decorators: true,
+  numbers: true,
+  leet: false,
+  font: "blackletter",
+  history: []
+};
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+function filterByStyle(style, length) {
+  const keywords = STYLE_KEYWORDS[style] || [];
+  let pool = NICK_DB.filter(nick => {
+    const lower = nick.toLowerCase();
+    return keywords.some(k => lower.includes(k));
+  });
+  if (pool.length === 0) pool = NICK_DB.slice();
+  const byLength = pool.filter(n => Math.abs(n.length - length) <= 3);
+  return byLength.length > 0 ? byLength : pool;
+}
+
+function generateFromDB(style, length) {
+  const pool = filterByStyle(style, length);
+  return rand(pool);
+}
+
+function decorate(nick, style) {
+  if (!state.decorators) return nick;
+  const isAudio = (style === "audiomakers" || style === "phonk" || style === "tapes");
+  const pool = isAudio ? AUDIO_DECORATORS : GOTHIC_DECORATORS;
+  const deco = rand(pool);
+  if (Math.random() < 0.3) return nick;
+  const mode = rand([
+    (n, d) => `${d} ${n} ${d}`,
+    (n, d) => `${n} ${d}`,
+    (n, d) => `${d} ${n}`,
+    (n, d) => `${d}${n}${d}`
+  ]);
+  return mode(nick, deco);
+}
+
+/* ============================================================
+   UI ELEMENTS
+   ============================================================ */
+const resultNick = document.getElementById("resultNick");
+const resultHint = document.getElementById("resultHint");
+const copyToast = document.getElementById("copyToast");
+const historyList = document.getElementById("historyList");
+const lengthSlider = document.getElementById("lengthSlider");
+const lengthValue = document.getElementById("lengthValue");
+const generateBtn = document.getElementById("generateBtn");
+const styleGrid = document.getElementById("styleGrid");
+const fontGrid = document.getElementById("fontGrid");
+
+/* ============================================================
+   THEME
+   ============================================================ */
+document.querySelectorAll(".theme-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".theme-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.body.setAttribute("data-theme", btn.dataset.themeBtn);
+  });
+});
+
+/* ============================================================
+   STYLE
+   ============================================================ */
+styleGrid.addEventListener("click", (e) => {
+  const chip = e.target.closest(".style-chip");
+  if (!chip) return;
+  document.querySelectorAll(".style-chip").forEach(c => c.classList.remove("active"));
+  chip.classList.add("active");
+  state.style = chip.dataset.style;
+});
+
+/* ============================================================
+   FONT
+   ============================================================ */
+function selectFont(fontKey) {
+  state.font = fontKey;
+  document.querySelectorAll(".font-chip").forEach(c => {
+    c.classList.toggle("active", c.dataset.font === fontKey);
+  });
+  document.documentElement.style.setProperty("--font-nick", FONT_MAP[fontKey] || FONT_MAP.blackletter);
+}
+
+fontGrid.addEventListener("click", (e) => {
+  const chip = e.target.closest(".font-chip");
+  if (!chip) return;
+  selectFont(chip.dataset.font);
+});
+
+/* ============================================================
+   LENGTH
+   ============================================================ */
+lengthSlider.addEventListener("input", () => {
+  state.length = parseInt(lengthSlider.value, 10);
+  lengthValue.textContent = state.length;
+});
+
+/* ============================================================
+   TOGGLES
+   ============================================================ */
+document.getElementById("toggleDecor").addEventListener("click", function() {
+  this.classList.toggle("on");
+  state.decorators = this.classList.contains("on");
+});
+document.getElementById("toggleNumbers").addEventListener("click", function() {
+  this.classList.toggle("on");
+  state.numbers = this.classList.contains("on");
+});
+document.getElementById("toggleLeet").addEventListener("click", function() {
+  this.classList.toggle("on");
+  state.leet = this.classList.contains("on");
+});
+
+/* ============================================================
+   GENERATE
+   ============================================================ */
+function doGenerate() {
+  let base;
+  if (state.style === "audiomakers") {
+    base = generateAudiomaker(state.length);
+  } else {
+    base = generateFromDB(state.style, state.length);
+    if (!base) base = "lurkaz";
+  }
+  if (base.length > state.length + 2) base = base.slice(0, state.length);
+  if (state.leet) base = leetify(base);
+  if (state.numbers && !/\d/.test(base) && Math.random() < 0.6) {
+    const num = rand([95, 96, 97, 98, 99, 94, 93, 13, 133, 313]);
+    base = base + num;
+  }
+  const decorated = decorate(base, state.style);
+
+  resultNick.style.animation = "none";
+  void resultNick.offsetWidth;
+  resultNick.style.animation = "nickPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)";
+  resultNick.textContent = decorated;
+
+  state.history.unshift({ nick: decorated, style: state.style });
+  if (state.history.length > 30) state.history.pop();
+  renderHistory();
+  resultHint.textContent = "Кликни по нику, чтобы скопировать";
+}
+
+generateBtn.addEventListener("click", doGenerate);
+
+/* ============================================================
+   COPY
+   ============================================================ */
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch (err) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+}
+
+function showToast() {
+  copyToast.classList.add("show");
+  setTimeout(() => copyToast.classList.remove("show"), 1400);
+}
+
+resultNick.addEventListener("click", async () => {
+  const text = resultNick.textContent;
+  if (!text || text.includes("Нажми")) return;
+  await copyText(text);
+  showToast();
+});
+
+/* ============================================================
+   HISTORY
+   ============================================================ */
+function renderHistory() {
+  if (state.history.length === 0) {
+    historyList.innerHTML = '<div class="history-empty">Пока пусто — сгенерируй первый ник</div>';
+    return;
+  }
+  historyList.innerHTML = state.history.map((item, i) => `
+    <div class="history-item" data-index="${i}">
+      <span>${item.nick}</span>
+      <span class="tag">${item.style}</span>
+    </div>
+  `).join("");
+
+  historyList.querySelectorAll(".history-item").forEach(el => {
+    el.addEventListener("click", async () => {
+      const idx = parseInt(el.dataset.index, 10);
+      const text = state.history[idx].nick;
+      await copyText(text);
+      showToast();
+    });
+  });
+}
+
+/* ============================================================
+   KEYBOARD
+   ============================================================ */
+document.addEventListener("keydown", (e) => {
+  if (e.code === "Space" && document.activeElement !== lengthSlider) {
+    e.preventDefault();
+    doGenerate();
+  }
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+selectFont("blackletter");
+doGenerate();
+</script>
+
+</body>
+</html>
