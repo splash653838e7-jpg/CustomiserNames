@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NICKFORGE — генератор никнеймов</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318181B'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23EAE0D5' font-family='sans-serif' font-weight='900' font-size='38'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700&family=JetBrains+Mono:wght@600;700&family=Syne:wght@800&family=Dela+Gothic+One&family=Archivo+Black&family=Oxanium:wght@800&family=Rubik+Glitch&display=swap" rel="stylesheet">
+<style>
+:root{
+  --background: oklch(0.9821 0 0);
+  --foreground: oklch(0.2435 0 0);
+  --card: oklch(0.9911 0 0);
+  --card-foreground: oklch(0.2435 0 0);
+  --popover: oklch(0.9911 0 0);
+  --popover-foreground: oklch(0.2435 0 0);
+  --primary: oklch(0.4341 0.0392 41.9938);
+  --primary-foreground: oklch(1.0000 0 0);
+  --secondary: oklch(0.9200 0.0651 74.3695);
+  --secondary-foreground: oklch(0.3499 0.0685 40.8288);
+  --muted: oklch(0.9521 0 0);
+  --muted-foreground: oklch(0.5032 0 0);
+  --accent: oklch(0.9310 0 0);
+  --accent-foreground: oklch(0.2435 0 0);
+  --border: oklch(0.8822 0 0);
+  --input: oklch(0.8822 0 0);
+  --ring: oklch(0.4341 0.0392 41.9938);
+  --radius: 0.5rem;
+  --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+  --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.10);
+  --font-display:"Unbounded", system-ui, sans-serif;
+  --font-body:"Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono:"JetBrains Mono", ui-monospace, monospace;
+  --font-nick:"Syne", system-ui, sans-serif;
+  --nick-weight:800;
+  --nick-ls:0.06em;
+  --nick-stretch:1.08;
+}
+.dark{
+  --background: oklch(0.1776 0 0);
+  --foreground: oklch(0.9491 0 0);
+  --card: oklch(0.2134 0 0);
+  --card-foreground: oklch(0.9491 0 0);
+  --popover: oklch(0.2134 0 0);
+  --popover-foreground: oklch(0.9491 0 0);
+  --primary: oklch(0.9247 0.0524 66.1732);
+  --primary-foreground: oklch(0.2029 0.0240 200.1962);
+  --secondary: oklch(0.3163 0.0190 63.6992);
+  --secondary-foreground: oklch(0.9247 0.0524 66.1732);
+  --muted: oklch(0.2520 0 0);
+  --muted-foreground: oklch(0.7699 0 0);
+  --accent: oklch(0.2850 0 0);
+  --accent-foreground: oklch(0.9491 0 0);
+  --border: oklch(0.2351 0.0115 91.7467);
+  --input: oklch(0.4017 0 0);
+  --ring: oklch(0.9247 0.0524 66.1732);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+html{scroll-behavior:smooth}
+body{
+  background:var(--background);
+  color:var(--foreground);
+  font-family:var(--font-body);
+  font-weight:500;
+  min-height:100vh;
+  line-height:1.45;
+  transition:background-color .2s ease,color .2s ease;
+}
+button,input{font-family:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+
+/* ---------- TOP BAR ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:var(--background);
+  border-bottom:1px solid var(--border);
+  transition:background-color .2s ease,border-color .2s ease;
+}
+.topbar-inner{
+  max-width:1160px;margin:0 auto;padding:12px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand-logo{
+  font-family:var(--font-display);font-weight:800;font-size:17px;letter-spacing:.03em;line-height:1;
+}
+.brand-badge{
+  font-family:var(--font-mono);font-weight:600;font-size:10px;letter-spacing:.04em;
+  padding:4px 8px;border:1px solid var(--border);border-radius:999px;
+  color:var(--muted-foreground);background:var(--muted);line-height:1;
+}
+.theme-toggle{
+  display:flex;gap:4px;padding:4px;border:1px solid var(--border);
+  border-radius:var(--radius);background:var(--card);
+}
+.theme-toggle button{
+  border:none;background:transparent;color:var(--muted-foreground);
+  font-family:var(--font-mono);font-weight:700;font-size:10px;letter-spacing:.04em;
+  padding:7px 10px;border-radius:calc(var(--radius) - 2px);cursor:pointer;
+  transition:background-color .2s ease,color .2s ease;
+}
+.theme-toggle button.active{background:var(--accent);color:var(--accent-foreground)}
+
+/* ---------- LAYOUT ---------- */
+.container{
+  max-width:1160px;margin:0 auto;padding:24px 20px 96px;
+}
+.bento{
+  display:grid;grid-template-columns:minmax(360px,1fr) 1fr;gap:20px;align-items:start;
+}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.col-left{position:sticky;top:76px}
+
+/* ---------- CARD ---------- */
+.card{
+  background:var(--card);color:var(--card-foreground);
+  border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);padding:20px;
+}
+.card-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  margin-bottom:14px;flex-wrap:wrap;
+}
+.card-title{
+  font-family:var(--font-display);font-weight:800;font-size:14px;letter-spacing:.03em;
+  line-height:1.15;
+}
+.card-desc{
+  font-family:var(--font-body);font-weight:600;font-size:12px;
+  color:var(--muted-foreground);margin-top:4px;
+}
+
+/* ---------- NICK DISPLAY ---------- */
+.nick-stage{
+  background:var(--muted);border:1px solid var(--border);
+  border-radius:var(--radius);padding:18px;
+  display:flex;flex-direction:column;gap:14px;
+}
+.nick-top{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+}
+.nick-label{
+  font-family:var(--font-mono);font-weight:700;font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--muted-foreground);
+}
+.nick-actions{display:flex;gap:6px;flex-shrink:0}
+.icon-btn{
+  width:38px;height:38px;border:1px solid var(--border);border-radius:calc(var(--radius) - 2px);
+  background:var(--card);color:var(--foreground);
+  display:grid;place-items:center;cursor:pointer;
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .15s cubic-bezier(.2,0,0,1);
+}
+.icon-btn:hover{background:var(--accent);color:var(--accent-foreground)}
+.icon-btn:active{transform:scale(.95)}
+.icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn.active{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+.icon-btn.active svg{fill:currentColor}
+
+.nick-value{
+  font-family:var(--font-nick);
+  font-weight:var(--nick-weight);
+  letter-spacing:var(--nick-ls);
+  font-size:clamp(32px, 5.8vw, 56px);
+  line-height:1.05;
+  word-break:break-word;
+  cursor:pointer;
+  display:inline-block;
+  transform:scaleX(var(--nick-stretch));
+  transform-origin:left center;
+  transition:color .2s ease, opacity .2s ease;
+  padding-right:6px;
+}
+.nick-value:hover{color:var(--primary)}
+.nick-meta{
+  font-family:var(--font-mono);font-weight:600;font-size:10.5px;
+  color:var(--muted-foreground);letter-spacing:.02em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+/* ---------- FONT PILLS ---------- */
+.font-pills{
+  display:flex;gap:6px;flex-wrap:wrap;
+}
+.font-pill{
+  border:1px solid var(--border);background:var(--card);color:var(--muted-foreground);
+  font-family:var(--font-body);font-weight:700;font-size:11px;
+  padding:7px 10px;border-radius:999px;cursor:pointer;
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease;
+  white-space:nowrap;
+}
+.font-pill:hover{color:var(--foreground);background:var(--accent)}
+.font-pill.active{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+
+/* ---------- BUTTONS ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:40px;padding:0 16px;border:1px solid var(--border);
+  border-radius:var(--radius);background:var(--card);color:var(--foreground);
+  font-family:var(--font-display);font-weight:800;font-size:10.5px;
+  letter-spacing:.04em;text-transform:uppercase;cursor:pointer;
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .15s cubic-bezier(.2,0,0,1),filter .2s ease;
+  white-space:nowrap;
+}
+.btn:hover{background:var(--accent);color:var(--accent-foreground)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+.btn-primary:hover{filter:brightness(1.05);background:var(--primary);color:var(--primary-foreground)}
+.btn-sm{height:34px;padding:0 12px;font-size:9.5px}
+.btn-block{width:100%}
+
+/* ---------- GENERATE ROW ---------- */
+.gen-row{display:flex;gap:8px}
+.gen-row .btn-primary{flex:1;height:52px;font-size:12px}
+.gen-row .btn-sm{height:52px;width:52px;padding:0;font-size:12px}
+
+/* ---------- BATCH ---------- */
+.batch{
+  display:none;
+  margin-top:14px;
+}
+.batch.visible{display:block}
+.batch-head{
+  font-family:var(--font-mono);font-weight:700;font-size:10px;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--muted-foreground);margin-bottom:8px;
+}
+.batch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.batch-card{
+  border:1px solid var(--border);background:var(--card);color:var(--foreground);
+  border-radius:calc(var(--radius) - 2px);padding:10px 8px;text-align:center;
+  font-family:var(--font-nick);font-weight:var(--nick-weight);
+  font-size:13.5px;letter-spacing:var(--nick-ls);
+  cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease;
+}
+.batch-card:hover{border-color:var(--primary);background:var(--accent)}
+.batch-card:active{transform:scale(.98)}
+
+/* ---------- COLLECTION ---------- */
+.col-tabs{
+  display:flex;gap:4px;padding:4px;border:1px solid var(--border);
+  border-radius:var(--radius);background:var(--card);margin-bottom:12px;
+  flex-wrap:wrap;
+}
+.col-tab{
+  border:none;background:transparent;color:var(--muted-foreground);
+  font-family:var(--font-body);font-weight:700;font-size:11px;
+  padding:7px 11px;border-radius:calc(var(--radius) - 2px);cursor:pointer;
+  transition:background-color .2s ease,color .2s ease;flex:1;white-space:nowrap;
+}
+.col-tab:hover{color:var(--foreground)}
+.col-tab.active{background:var(--accent);color:var(--accent-foreground)}
+.pill-list{display:flex;flex-wrap:wrap;gap:6px;min-height:28px}
+.pill{
+  border:1px solid var(--border);background:var(--muted);color:var(--foreground);
+  font-family:var(--font-mono);font-weight:600;font-size:11px;
+  padding:6px 9px;border-radius:calc(var(--radius) - 2px);cursor:pointer;
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease;
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.pill:hover{border-color:var(--primary);background:var(--accent)}
+.empty-note{
+  font-family:var(--font-body);font-weight:600;font-size:11.5px;
+  color:var(--muted-foreground);
+}
+.col-actions{
+  display:flex;justify-content:flex-end;margin-top:10px;
+}
+
+/* ---------- CHIPS (Категории) ---------- */
+.chip-row{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--border);background:transparent;color:var(--muted-foreground);
+  font-family:var(--font-body);font-weight:600;font-size:12px;
+  padding:7px 11px;border-radius:calc(var(--radius) - 2px);
+  cursor:pointer;user-select:none;
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease;
+}
+.chip:hover{background:var(--accent);color:var(--accent-foreground)}
+.chip.active{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+.chip .check{display:none;font-size:12px;font-weight:800;line-height:1}
+.chip.active .check{display:inline}
+
+/* ---------- BASE INPUT ---------- */
+.field-label{
+  font-family:var(--font-mono);font-weight:700;font-size:10px;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--muted-foreground);margin-bottom:8px;display:block;
+}
+.input-with-btn{display:flex;gap:8px}
+.text-input{
+  width:100%;height:42px;border:1px solid var(--input);background:var(--background);
+  color:var(--foreground);border-radius:calc(var(--radius) - 2px);
+  padding:0 12px;font-family:var(--font-body);font-weight:600;font-size:13px;outline:none;
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+.text-input::placeholder{color:var(--muted-foreground)}
+.text-input:focus{border-color:var(--ring)}
+.input-with-btn .text-input{flex:1}
+
+/* ---------- SETTINGS ---------- */
+.settings-list{display:flex;flex-direction:column}
+.set-row{
+  display:flex;align-items:center;gap:14px;padding:12px 0;
+  border-bottom:1px solid var(--border);
+}
+.set-row:first-child{padding-top:0}
+.set-row:last-child{border-bottom:none;padding-bottom:0}
+.set-ico{
+  width:38px;height:38px;flex:0 0 38px;border-radius:calc(var(--radius) - 2px);
+  background:var(--muted);color:var(--foreground);
+  display:grid;place-items:center;
+}
+.set-ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.set-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.set-title{font-family:var(--font-body);font-weight:700;font-size:13px;line-height:1.2}
+.set-sub{font-family:var(--font-body);font-weight:600;font-size:11px;color:var(--muted-foreground);line-height:1.3}
+.set-ctrl{flex-shrink:0}
+
+.switch{position:relative;width:48px;height:28px;flex:0 0 48px;cursor:pointer;display:inline-block}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch .track{
+  position:absolute;inset:0;border-radius:999px;
+  background:var(--muted);border:1px solid var(--border);
+  transition:background-color .2s ease,border-color .2s ease;
+}
+.switch .thumb{
+  position:absolute;top:50%;left:4px;width:18px;height:18px;border-radius:50%;
+  background:var(--muted-foreground);transform:translateY(-50%);
+  transition:left .2s cubic-bezier(.2,0,0,1),background-color .2s ease;
+}
+.switch input:checked + .track{background:var(--primary);border-color:var(--primary)}
+.switch input:checked + .track .thumb{left:24px;background:var(--primary-foreground)}
+
+.slider-ctrl{display:flex;align-items:center;gap:8px}
+.slider-val{
+  font-family:var(--font-mono);font-weight:700;font-size:11px;
+  color:var(--primary);min-width:26px;text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+input[type="range"]{
+  -webkit-appearance:none;appearance:none;
+  width:120px;max-width:100%;height:6px;border-radius:999px;
+  background:linear-gradient(to right,var(--primary) var(--fill,50%),var(--muted) var(--fill,50%));
+  outline:none;cursor:pointer;
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:18px;height:18px;border-radius:50%;
+  background:var(--card);border:2px solid var(--primary);cursor:pointer;
+  transition:transform .15s cubic-bezier(.2,0,0,1);
+}
+input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.12)}
+input[type="range"]::-moz-range-thumb{
+  width:14px;height:14px;border-radius:50%;
+  background:var(--card);border:2px solid var(--primary);cursor:pointer;
+}
+
+/* ---------- FOOTER ---------- */
+.footer{
+  max-width:1160px;margin:0 auto;padding:0 20px 32px;
+  font-family:var(--font-mono);font-weight:600;font-size:10.5px;
+  color:var(--muted-foreground);letter-spacing:.02em;
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+
+/* ---------- SNACKBAR ---------- */
+.snackbar{
+  position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(90px);
+  background:var(--foreground);color:var(--background);
+  border:1px solid var(--border);border-radius:var(--radius);
+  padding:11px 15px;font-family:var(--font-body);font-weight:700;font-size:12.5px;
+  opacity:0;pointer-events:none;z-index:120;
+  transition:transform .25s cubic-bezier(.2,0,0,1),opacity .2s ease;
+  max-width:calc(100vw - 32px);text-align:center;
+}
+.snackbar.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:900px){
+  .bento{grid-template-columns:1fr}
+  .col-left{position:static}
+}
+@media (max-width:600px){
+  .topbar-inner{padding:10px 14px}
+  .container{padding:16px 14px 64px}
+  .card{padding:16px}
+  .batch-grid{grid-template-columns:1fr 1fr}
+  .nick-value{font-size:clamp(28px, 8vw, 44px)}
+  .set-row{flex-wrap:wrap}
+  .set-ctrl{width:100%;margin-left:52px}
+  input[type="range"]{width:100%}
+  .col-left{top:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body class="dark">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-logo">NICKFORGE</div>
+      <span class="brand-badge">CRAKZZTEAM EDITION</span>
+    </div>
+    <div class="theme-toggle" id="themeToggle" role="group" aria-label="Тема">
+      <button type="button" data-theme-btn="dark" class="active">DARK</button>
+      <button type="button" data-theme-btn="light">LIGHT</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="bento">
+
+    <!-- ЛЕВАЯ КОЛОНКА -->
+    <section class="col col-left">
+      <div class="card">
+        <div class="nick-stage">
+          <div class="nick-top">
+            <span class="nick-label">СГЕНЕРИРОВАННЫЙ НИК</span>
+            <div class="nick-actions">
+              <button class="icon-btn" id="favBtn" type="button" aria-label="В избранное" title="В избранное">
+                <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.33-9.02C.9 8.2 2.6 4.5 6.2 4.5c2 0 3.8 1.2 4.8 3 1-1.8 2.8-3 4.8-3 3.6 0 5.3 3.7 3.53 7.48C19 16.65 12 21 12 21z"/></svg>
+              </button>
+              <button class="icon-btn" id="copyBtn" type="button" aria-label="Копировать" title="Копировать">
+                <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="nick-value" id="nickValue" title="Нажми, чтобы скопировать">str3etr0t</div>
+          <div class="nick-meta" id="nickMeta">УЛИЦА / АНДЕГРАУНД · L33T</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Шрифт предпросмотра</div>
+            <div class="card-desc">Мгновенное переключение начертания</div>
+          </div>
+        </div>
+        <div class="font-pills" id="fontPills"></div>
+      </div>
+
+      <div class="card">
+        <div class="gen-row">
+          <button class="btn btn-primary" id="genBtn" type="button">СГЕНЕРИРОВАТЬ НИК</button>
+          <button class="btn" id="gen6Btn" type="button" aria-label="Пакет из 6 ников" title="Пакет из 6 ников">×6</button>
+        </div>
+        <div class="batch" id="batch">
+          <div class="batch-head">Быстрый выбор — нажми на карточку</div>
+          <div class="batch-grid" id="batchGrid"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="col-tabs" id="colTabs">
+          <button class="col-tab active" data-tab="recent" type="button" id="tabRecent">Недавние (0)</button>
+          <button class="col-tab" data-tab="fav" type="button" id="tabFav">Избранное (0)</button>
+        </div>
+        <div class="pill-list" id="colList"></div>
+        <div class="col-actions">
+          <button class="btn btn-sm" id="clearBtn" type="button">Очистить</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПРАВАЯ КОЛОНКА -->
+    <section class="col">
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Категории</div>
+            <div class="card-desc">Можно выбрать одну или несколько</div>
+          </div>
+        </div>
+        <div class="chip-row" id="catChips"></div>
+
+        <div style="margin-top:18px">
+          <label class="field-label" for="baseInput">Своё слово-основа</label>
+          <div class="input-with-btn">
+            <input class="text-input" id="baseInput" type="text" maxlength="24" placeholder="например, block или knife" autocomplete="off" spellcheck="false">
+            <button class="btn btn-sm" id="baseReset" type="button">Сброс</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Тонкая настройка</div>
+            <div class="card-desc">Поведение генератора</div>
+          </div>
+        </div>
+
+        <div class="settings-list">
+
+          <div class="set-row">
+            <div class="set-ico">
+              <svg viewBox="0 0 24 24"><path d="M6 8h4M8 8v8"/><path d="M14 16c2 0 3-1 3-2.5S16 11 14.5 11 12 12 12 13"/></svg>
+            </div>
+            <div class="set-txt">
+              <div class="set-title">L33T-стиль</div>
+              <div class="set-sub">e→3, o→0, l→1, a→4, i→1, s→5, t→7</div>
+            </div>
+            <div class="set-ctrl">
+              <label class="switch"><input type="checkbox" id="swLeet" checked><span class="track"><span class="thumb"></span></span></label>
+            </div>
+          </div>
+
+          <div class="set-row">
+            <div class="set-ico">
+              <svg viewBox="0 0 24 24"><path d="M6 18V12M12 18V8M18 18V4"/></svg>
+            </div>
+            <div class="set-txt">
+              <div class="set-title">Плотность L33T-цифр</div>
+              <div class="set-sub">1 — лёгкая · 2 — умеренная · 3 — максимальная</div>
+            </div>
+            <div class="set-ctrl">
+              <div class="slider-ctrl">
+                <span class="slider-val" id="densityVal">2</span>
+                <input type="range" id="density" min="1" max="3" step="1" value="2">
+              </div>
+            </div>
+          </div>
+
+          <div class="set-row">
+            <div class="set-ico">
+              <svg viewBox="0 0 24 24"><path d="M4 12h16M4 12l3-3M4 12l3 3M20 12l-3-3M20 12l-3 3"/></svg>
+            </div>
+            <div class="set-txt">
+              <div class="set-title">Максимум символов</div>
+              <div class="set-sub">Ограничение длины ника</div>
+            </div>
+            <div class="set-ctrl">
+              <div class="slider-ctrl">
+                <span class="slider-val" id="maxLenVal">12</span>
+                <input type="range" id="maxLen" min="6" max="16" step="1" value="12">
+              </div>
+            </div>
+          </div>
+
+          <div class="set-row">
+            <div class="set-ico">
+              <svg viewBox="0 0 24 24"><path d="M7 17L12 7l5 10M9 14h6"/></svg>
+            </div>
+            <div class="set-txt">
+              <div class="set-title">CAPS LOCK</div>
+              <div class="set-sub">Верхний регистр</div>
+            </div>
+            <div class="set-ctrl">
+              <label class="switch"><input type="checkbox" id="swCaps"><span class="track"><span class="thumb"></span></span></label>
+            </div>
+          </div>
+
+          <div class="set-row">
+            <div class="set-ico">
+              <svg viewBox="0 0 24 24"><circle cx="6" cy="15" r="1.4" fill="currentColor" stroke="none"/><path d="M10 10h9M10 19h6"/></svg>
+            </div>
+            <div class="set-txt">
+              <div class="set-title">Стильные разделители</div>
+              <div class="set-sub">Редкое добавление точки или подчёркивания между словами</div>
+            </div>
+            <div class="set-ctrl">
+              <label class="switch"><input type="checkbox" id="swSep" checked><span class="track"><span class="thumb"></span></span></label>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <span>NICKFORGE — CRAKZZTEAM EDITION</span>
+  <span id="shortcutHint">ПРОБЕЛ — СГЕНЕРИРОВАТЬ</span>
+</footer>
+
+<div class="snackbar" id="snackbar"></div>
+
+<script>
+/* ============================================================
+   СЛОВАРИ
+   ============================================================ */
+const DICT = {
+  street: [
+    'street','block','rot','walk','haze','raw','grim','concrete','dust','tape',
+    'rust','alley','smoke','brick','gutter','asphalt','hood','drift','mud','slab',
+    'curb','iron','crow','diesel','scrap','wreck','chain','drain','grit','hound',
+    'slum','crate','vice','skid','tar','cinder'
+  ],
+  dark: [
+    'void','cult','crypt','phantom','hex','shade','ritual','omen','ash','grave',
+    'dusk','thorn','mire','bleak','curse','gloom','fang','bone','wraith','veil',
+    'abyss','sin','noct','scythe','ghoul','haunt','mourn','shroud','tomb','venom',
+    'blight','hollow','coven','dirge','oblivion'
+  ],
+  cyber: [
+    'zero','byte','null','proxy','glitch','static','core','sync','ghost','wire',
+    'node','crash','ping','root','grid','pulse','ware','codec','data','vortex',
+    'flux','trace','cipher','daemon','kernel','loop','shard','signal','vector',
+    'binary','sector','hack','cache','spoof','synth'
+  ],
+  metal: [
+    'steel','forge','anvil','grind','bolt','valve','piston','oxide','slag','alloy',
+    'rivet','weld','coil','press','shaft','gear','hull','bunker','silo','reactor',
+    'chrome','lead','zinc','cobalt','carbon','rebar','sledge','torch','spark',
+    'soot','smog','kiln'
+  ],
+  nature: [
+    'frost','storm','hail','sleet','mist','fog','swamp','bog','cliff','crag',
+    'ridge','gale','squall','thorn','briar','moss','bark','flint','slate','shale',
+    'obsidian','basalt','magma','ember','tide','trench','rime','thaw','blizzard',
+    'ravine','canyon'
+  ],
+  short: [
+    'rot','hex','ash','raw','sin','mud','fog','vex','nix','kry','zro','blk',
+    'str','dsk','vld','grv','rtx','wlk','crw','shd','glt','byt','nll','crr',
+    'vnm','ghl','slm','drt','irn','tmb','fng','scn'
+  ]
+};
+
+/* ============================================================
+   КАТЕГОРИИ
+   ============================================================ */
+const CATS = [
+  { key: 'street', label: 'Улица / Андеграунд' },
+  { key: 'dark', label: 'Мрак / Оккульт' },
+  { key: 'cyber', label: 'Кибер / Глитч' },
+  { key: 'metal', label: 'Индустриал / Металл' },
+  { key: 'nature', label: 'Стихия / Мороз' },
+  { key: 'short', label: 'Короткие теги' },
+  { key: 'compound', label: 'Двойные связки' }
+];
+const CAT_LABEL = {};
+CATS.forEach(c => { CAT_LABEL[c.key] = c.label; });
+const ROOT_CATS = ['street', 'dark', 'cyber', 'metal', 'nature'];
+
+/* ============================================================
+   ШРИФТЫ
+   ============================================================ */
+const FONT_MAP = {
+  syne: {
+    label: 'Syne 800',
+    cssFamily: '"Syne", system-ui, sans-serif',
+    weight: 800,
+    ls: '0.06em',
+    stretch: 1.08
+  },
+  unbounded: {
+    label: 'Unbounded 800',
+    cssFamily: '"Unbounded", system-ui, sans-serif',
+    weight: 800,
+    ls: '0.03em',
+    stretch: 1
+  },
+  dela: {
+    label: 'Dela Gothic One',
+    cssFamily: '"Dela Gothic One", system-ui, sans-serif',
+    weight: 400,
+    ls: '0.02em',
+    stretch: 1
+  },
+  archivo: {
+    label: 'Archivo Black',
+    cssFamily: '"Archivo Black", system-ui, sans-serif',
+    weight: 400,
+    ls: '0.02em',
+    stretch: 1
+  },
+  oxanium: {
+    label: 'Oxanium 800',
+    cssFamily: '"Oxanium", system-ui, sans-serif',
+    weight: 800,
+    ls: '0.03em',
+    stretch: 1
+  },
+  glitch: {
+    label: 'Rubik Glitch',
+    cssFamily: '"Rubik Glitch", system-ui, cursive',
+    weight: 400,
+    ls: '0.02em',
+    stretch: 1
+  }
+};
+const FONT_KEYS = ['syne', 'unbounded', 'dela', 'archivo', 'oxanium', 'glitch'];
+
+/* ============================================================
+   СОСТОЯНИЕ
+   ============================================================ */
+const state = {
+  theme: 'dark',
+  activeCats: new Set(['street']),
+  baseWord: '',
+  l33t: true,
+  l33tDensity: 2,
+  maxLength: 12,
+  capsLock: false,
+  separators: true,
+  displayFont: 'syne',
+  currentNick: 'str3etr0t',
+  currentMeta: 'УЛИЦА / АНДЕГРАУНД · L33T',
+  favorites: [],
+  recents: [],
+  collectionTab: 'recent'
+};
+
+/* ============================================================
+   УТИЛИТЫ
+   ============================================================ */
+const $ = id => document.getElementById(id);
+
+function pickFrom(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function pickFromPools(pools) {
+  if (!pools.length) return '';
+  return pickFrom(pickFrom(pools));
+}
+
+function showSnackbar(text) {
+  const sb = $('snackbar');
+  sb.textContent = text;
+  sb.classList.add('show');
+  clearTimeout(showSnackbar._t);
+  showSnackbar._t = setTimeout(() => sb.classList.remove('show'), 2100);
+}
+
+async function copyText(text) {
+  if (!text) return;
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (err) {}
+    document.body.removeChild(ta);
+  }
+}
+
+function safeParseArray(key) {
+  try {
+    const v = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(v) ? v.filter(x => typeof x === 'string') : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveFavorites() {
+  try { localStorage.setItem('nickforge_favorites_v1', JSON.stringify(state.favorites)); } catch (e) {}
+}
+function saveRecents() {
+  try { localStorage.setItem('nickforge_recents_v1', JSON.stringify(state.recents)); } catch (e) {}
+}
+function saveTheme() {
+  try { localStorage.setItem('nickforge_theme_v1', state.theme); } catch (e) {}
+}
+function saveFont() {
+  try { localStorage.setItem('nickforge_font_v1', state.displayFont); } catch (e) {}
+}
+
+function loadStorage() {
+  state.favorites = safeParseArray('nickforge_favorites_v1');
+  state.recents = safeParseArray('nickforge_recents_v1').slice(0, 12);
+  try {
+    const t = localStorage.getItem('nickforge_theme_v1');
+    if (t === 'light' || t === 'dark') state.theme = t;
+  } catch (e) {}
+  try {
+    const f = localStorage.getItem('nickforge_font_v1');
+    if (f && FONT_MAP[f]) state.displayFont = f;
+  } catch (e) {}
+}
+
+/* ============================================================
+   ТЕМА
+   ============================================================ */
+function setTheme(theme) {
+  state.theme = theme;
+  document.body.classList.toggle('dark', theme === 'dark');
+  document.body.dataset.theme = theme;
+  document.querySelectorAll('[data-theme-btn]').forEach(b => {
+    b.classList.toggle('active', b.dataset.themeBtn === theme);
+  });
+  saveTheme();
+}
+
+/* ============================================================
+   L33T
+   ============================================================ */
+function applyLeet(str) {
+  const map = { e: '3', o: '0', l: '1', a: '4', i: '1', s: '5', t: '7' };
+  const chars = [...str];
+  const eligible = [];
+  for (let i = 1; i < chars.length; i++) {
+    const lo = chars[i].toLowerCase();
+    if (map[lo]) eligible.push(i);
+  }
+  if (!eligible.length) return str;
+  let count;
+  if (state.l33tDensity === 1) {
+    count = Math.min(eligible.length, 1 + Math.floor(Math.random() * 2));
+  } else if (state.l33tDensity === 2) {
+    count = Math.max(1, Math.round(eligible.length * (0.5 + Math.random() * 0.25)));
+  } else {
+    count = Math.max(1, Math.round(eligible.length * (0.85 + Math.random() * 0.15)));
+  }
+  for (let i = eligible.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [eligible[i], eligible[j]] = [eligible[j], eligible[i]];
+  }
+  const chosen = eligible.slice(0, Math.min(count, eligible.length));
+  chosen.forEach(idx => {
+    const lo = chars[idx].toLowerCase();
+    chars[idx] = map[lo];
+  });
+  return chars.join('');
+}
+
+/* ============================================================
+   ГЕНЕРАЦИЯ
+   ============================================================ */
+function getRootPools(cats) {
+  const pools = [];
+  ROOT_CATS.forEach(k => {
+    if (cats.has(k)) pools.push(DICT[k]);
+  });
+  return pools;
+}
+
+function makeNick(avoidSet) {
+  const cats = state.activeCats;
+  const rawPools = getRootPools(cats);
+  const pools = rawPools.length
+    ? rawPools
+    : [DICT.street, DICT.dark, DICT.cyber];
+  const base = state.baseWord.trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
+  const hasCompound = cats.has('compound');
+  const hasShort = cats.has('short');
+  const maxLen = state.maxLength;
+
+  for (let attempt = 0; attempt < 500; attempt++) {
+    let raw = '';
+    let compound = false;
+
+    if (base) {
+      if (base.length >= maxLen) {
+        raw = base.slice(0, maxLen);
+      } else if (Math.random() < 0.62) {
+        const root = pickFromPools(pools);
+        if (root && root !== base) {
+          const sep = (state.separators && Math.random() < 0.25)
+            ? (Math.random() < 0.5 ? '.' : '_')
+            : '';
+          if (Math.random() < 0.5) raw = base + sep + root;
+          else raw = root + sep + base;
+          compound = true;
+        }
+      }
+      if (!raw) {
+        if (Math.random() < 0.5) raw = pickFrom(['ex', 'no', 'sub', 'raw']) + base;
+        else raw = base + pickFrom(['ix', 'yx', 'os', 'on']);
+      }
+    } else {
+      const strats = [];
+      if (hasCompound) strats.push('compound');
+      if (hasShort) strats.push('short');
+      if (rawPools.length) strats.push('root');
+      if (!strats.length) strats.push('root');
+      const strat = pickFrom(strats);
+
+      if (strat === 'short') {
+        raw = pickFrom(DICT.short);
+      } else if (strat === 'compound') {
+        const r1 = pickFromPools(pools);
+        let r2 = pickFromPools(pools);
+        let guard = 0;
+        while (r2 === r1 && guard++ < 30) r2 = pickFromPools(pools);
+        if (!r1 || !r2) continue;
+        if (r1.slice(-1) === r2[0]) continue;
+        const vowels = 'aeiou';
+        if (vowels.includes(r1.slice(-1)) && vowels.includes(r2[0])) continue;
+        const sep = (state.separators && Math.random() < 0.35)
+          ? (Math.random() < 0.5 ? '.' : '_')
+          : '';
+        raw = r1 + sep + r2;
+        compound = true;
+      } else {
+        const root = pickFromPools(pools);
+        if (!root) continue;
+        raw = root;
+        if (Math.random() < 0.28) {
+          if (Math.random() < 0.5) raw = pickFrom(['ex', 'no', 'sub', 'raw']) + raw;
+          else raw = raw + pickFrom(['ix', 'yx', 'os', 'on']);
+        }
+      }
+    }
+
+    if (!raw) continue;
+    raw = raw.toLowerCase();
+    if (raw.length > maxLen) {
+      if (compound) continue;
+      raw = raw.slice(0, maxLen);
+    }
+    if (raw.length < 3) continue;
+
+    let nick = raw;
+    if (state.l33t) nick = applyLeet(nick);
+    if (state.capsLock) nick = nick.toUpperCase();
+    if (avoidSet && avoidSet.has(nick)) continue;
+    return nick;
+  }
+
+  let fallback = pickFrom(DICT.street).slice(0, maxLen);
+  if (state.l33t) fallback = applyLeet(fallback);
+  if (state.capsLock) fallback = fallback.toUpperCase();
+  return fallback;
+}
+
+function buildMeta() {
+  const parts = [];
+  const base = state.baseWord.trim().toLowerCase();
+  if (base) {
+    parts.push('ОСНОВА: ' + base.toUpperCase());
+  } else {
+    const labels = [];
+    state.activeCats.forEach(k => {
+      if (CAT_LABEL[k]) labels.push(CAT_LABEL[k].toUpperCase());
+    });
+    parts.push(labels.length ? labels.join(' + ') : 'СЛУЧАЙНЫЙ МИКС');
+  }
+  if (state.l33t) parts.push('L33T');
+  if (state.capsLock) parts.push('CAPS');
+  return parts.join(' · ');
+}
+
+function updateFavBtn() {
+  const btn = $('favBtn');
+  const isFav = state.favorites.includes(state.currentNick);
+  btn.classList.toggle('active', isFav);
+  btn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+  btn.title = isFav ? 'Убрать из избранного' : 'В избранное';
+}
+
+function addRecent(nick) {
+  const idx = state.recents.indexOf(nick);
+  if (idx !== -1) state.recents.splice(idx, 1);
+  state.recents.unshift(nick);
+  if (state.recents.length > 12) state.recents.length = 12;
+  saveRecents();
+}
+
+function addRecentMany(arr) {
+  arr.forEach(n => addRecent(n));
+  renderCollection();
+}
+
+function setCurrentNick(nick, meta, addToRecent) {
+  state.currentNick = nick;
+  state.currentMeta = meta;
+  $('nickValue').textContent = nick;
+  $('nickMeta').textContent = meta;
+  updateFavBtn();
+  if (addToRecent) {
+    addRecent(nick);
+    renderCollection();
+  }
+}
+
+function toggleFavorite() {
+  if (!state.currentNick) return;
+  const idx = state.favorites.indexOf(state.currentNick);
+  if (idx !== -1) {
+    state.favorites.splice(idx, 1);
+    showSnackbar('Удалено из избранного');
+  } else {
+    state.favorites.unshift(state.currentNick);
+    showSnackbar('Добавлено в избранное');
+  }
+  saveFavorites();
+  updateFavBtn();
+  renderCollection();
+}
+
+function renderCollection() {
+  $('tabRecent').textContent = 'Недавние (' + state.recents.length + ')';
+  $('tabFav').textContent = 'Избранное (' + state.favorites.length + ')';
+  document.querySelectorAll('#colTabs .col-tab').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === state.collectionTab);
+  });
+
+  const list = $('colList');
+  list.innerHTML = '';
+  const items = state.collectionTab === 'recent' ? state.recents : state.favorites;
+
+  if (!items.length) {
+    const e = document.createElement('span');
+    e.className = 'empty-note';
+    e.textContent = state.collectionTab === 'recent'
+      ? 'Пока пусто — сгенерируй первый ник'
+      : 'В избранном пока пусто';
+    list.appendChild(e);
+    return;
+  }
+
+  items.forEach(nick => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pill';
+    b.textContent = nick;
+    b.addEventListener('click', () => {
+      copyText(nick);
+      showSnackbar('Скопировано: ' + nick);
+    });
+    list.appendChild(b);
+  });
+}
+
+function clearCollection() {
+  if (state.collectionTab === 'recent') {
+    state.recents = [];
+    saveRecents();
+  } else {
+    state.favorites = [];
+    saveFavorites();
+  }
+  renderCollection();
+  updateFavBtn();
+  showSnackbar('Список очищен');
+}
+
+function generateSingle() {
+  const avoid = new Set();
+  if (state.currentNick) avoid.add(state.currentNick);
+  let nick = makeNick(avoid);
+  if (nick === state.currentNick) nick = makeNick(avoid);
+  if (!nick) nick = 'str3etr0t';
+  setCurrentNick(nick, buildMeta(), true);
+  const el = $('nickValue');
+  el.style.transition = 'none';
+  el.style.opacity = '0.35';
+  requestAnimationFrame(() => {
+    el.style.transition = 'opacity .25s ease';
+    el.style.opacity = '1';
+  });
+}
+
+function generateBatch() {
+  const avoid = new Set();
+  if (state.currentNick) avoid.add(state.currentNick);
+  const arr = [];
+  let guard = 0;
+  while (arr.length < 6 && guard++ < 500) {
+    const n = makeNick(avoid);
+    if (!n || avoid.has(n)) continue;
+    avoid.add(n);
+    arr.push(n);
+  }
+  const grid = $('batchGrid');
+  grid.innerHTML = '';
+  const font = FONT_MAP[state.displayFont];
+  arr.forEach(nick => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'batch-card';
+    b.textContent = nick;
+    b.style.fontFamily = font.cssFamily;
+    b.style.fontWeight = String(font.weight);
+    b.style.letterSpacing = font.ls;
+    b.addEventListener('click', () => {
+      setCurrentNick(nick, buildMeta(), false);
+      copyText(nick);
+      showSnackbar('Ник выбран и скопирован');
+    });
+    grid.appendChild(b);
+  });
+  $('batch').classList.add('visible');
+  addRecentMany(arr);
+}
+
+/* ============================================================
+   UI: ШРИФТЫ
+   ============================================================ */
+function applyDisplayFont() {
+  const f = FONT_MAP[state.displayFont] || FONT_MAP.syne;
+  const root = document.documentElement;
+  root.style.setProperty('--font-nick', f.cssFamily);
+  root.style.setProperty('--nick-weight', String(f.weight));
+  root.style.setProperty('--nick-ls', f.ls);
+  root.style.setProperty('--nick-stretch', String(f.stretch));
+}
+
+function renderFontPills() {
+  const wrap = $('fontPills');
+  wrap.innerHTML = '';
+  FONT_KEYS.forEach(k => {
+    const f = FONT_MAP[k];
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'font-pill' + (state.displayFont === k ? ' active' : '');
+    b.textContent = f.label;
+    b.style.fontFamily = f.cssFamily;
+    b.style.fontWeight = String(f.weight);
+    b.addEventListener('click', () => {
+      state.displayFont = k;
+      applyDisplayFont();
+      renderFontPills();
+      saveFont();
+    });
+    wrap.appendChild(b);
+  });
+}
+
+/* ============================================================
+   UI: КАТЕГОРИИ
+   ============================================================ */
+function renderCatChips() {
+  const wrap = $('catChips');
+  wrap.innerHTML = '';
+  CATS.forEach(cat => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (state.activeCats.has(cat.key) ? ' active' : '');
+    b.innerHTML = '<span class="check">✓</span>' + cat.label;
+    b.addEventListener('click', () => {
+      if (state.activeCats.has(cat.key)) {
+        if (state.activeCats.size === 1) {
+          showSnackbar('Нужна хотя бы одна категория');
+          return;
+        }
+        state.activeCats.delete(cat.key);
+      } else {
+        state.activeCats.add(cat.key);
+      }
+      renderCatChips();
+    });
+    wrap.appendChild(b);
+  });
+}
+
+/* ============================================================
+   UI: СЛАЙДЕРЫ
+   ============================================================ */
+function setFill(el) {
+  const min = +el.min, max = +el.max, v = +el.value;
+  const pct = ((v - min) / (max - min)) * 100;
+  el.style.setProperty('--fill', pct + '%');
+}
+
+/* ============================================================
+   СОБЫТИЯ
+   ============================================================ */
+function bindEvents() {
+  $('themeToggle').addEventListener('click', e => {
+    const b = e.target.closest('[data-theme-btn]');
+    if (!b) return;
+    setTheme(b.dataset.themeBtn);
+  });
+
+  $('nickValue').addEventListener('click', () => {
+    copyText(state.currentNick);
+    showSnackbar('Скопировано: ' + state.currentNick);
+  });
+
+  $('copyBtn').addEventListener('click', () => {
+    copyText(state.currentNick);
+    showSnackbar('Скопировано: ' + state.currentNick);
+  });
+
+  $('favBtn').addEventListener('click', toggleFavorite);
+
+  $('genBtn').addEventListener('click', generateSingle);
+  $('gen6Btn').addEventListener('click', generateBatch);
+
+  $('baseInput').addEventListener('input', () => {
+    state.baseWord = $('baseInput').value;
+  });
+
+  $('baseReset').addEventListener('click', () => {
+    $('baseInput').value = '';
+    state.baseWord = '';
+  });
+
+  $('swLeet').addEventListener('change', () => {
+    state.l33t = $('swLeet').checked;
+  });
+
+  $('swCaps').addEventListener('change', () => {
+    state.capsLock = $('swCaps').checked;
+  });
+
+  $('swSep').addEventListener('change', () => {
+    state.separators = $('swSep').checked;
+  });
+
+  $('density').addEventListener('input', () => {
+    state.l33tDensity = parseInt($('density').value, 10);
+    $('densityVal').textContent = String(state.l33tDensity);
+    setFill($('density'));
+  });
+
+  $('maxLen').addEventListener('input', () => {
+    state.maxLength = parseInt($('maxLen').value, 10);
+    $('maxLenVal').textContent = String(state.maxLength);
+    setFill($('maxLen'));
+  });
+
+  $('colTabs').addEventListener('click', e => {
+    const b = e.target.closest('.col-tab');
+    if (!b) return;
+    state.collectionTab = b.dataset.tab;
+    renderCollection();
+  });
+
+  $('clearBtn').addEventListener('click', clearCollection);
+
+  document.addEventListener('keydown', e => {
+    if (e.code !== 'Space' || e.repeat) return;
+    const t = e.target;
+    if (t && typeof t.closest === 'function' && t.closest('input, textarea, select, button, [contenteditable="true"]')) return;
+    e.preventDefault();
+    generateSingle();
+  });
+}
+
+/* ============================================================
+   ИНИЦИАЛИЗАЦИЯ
+   ============================================================ */
+function init() {
+  loadStorage();
+  setTheme(state.theme);
+  applyDisplayFont();
+  renderFontPills();
+  renderCatChips();
+  renderCollection();
+
+  $('baseInput').value = state.baseWord;
+  $('swLeet').checked = state.l33t;
+  $('swCaps').checked = state.capsLock;
+  $('swSep').checked = state.separators;
+
+  $('density').value = state.l33tDensity;
+  $('densityVal').textContent = String(state.l33tDensity);
+  setFill($('density'));
+
+  $('maxLen').value = state.maxLength;
+  $('maxLenVal').textContent = String(state.maxLength);
+  setFill($('maxLen'));
+
+  $('nickValue').textContent = state.currentNick;
+  $('nickMeta').textContent = state.currentMeta;
+  updateFavBtn();
+
+  bindEvents();
+
+  const avoid = new Set();
+  let first = makeNick(avoid);
+  if (!first) first = 'str3etr0t';
+  setCurrentNick(first, buildMeta(), true);
+}
+
+init();
+
+/* ============================================================
+   ПОДСТРАХОВКА ДЛЯ ЗАГРУЗКИ ШРИФТОВ
+   ============================================================ */
+const FONT_SPECS = [
+  '800 100px "Syne"',
+  '800 100px "Unbounded"',
+  '400 100px "Dela Gothic One"',
+  '400 100px "Archivo Black"',
+  '800 100px "Oxanium"',
+  '400 100px "Rubik Glitch"'
+];
+
+function triggerFonts() {
+  const div = document.createElement('div');
+  div.style.cssText = 'position:absolute;left:-99999px;top:-99999px;visibility:hidden;pointer-events:none;font-size:100px;';
+  div.innerHTML =
+    '<span style="font-family:\'Syne\';font-weight:800">A</span>' +
+    '<span style="font-family:\'Unbounded\';font-weight:800">A</span>' +
+    '<span style="font-family:\'Dela Gothic One\';font-weight:400">A</span>' +
+    '<span style="font-family:\'Archivo Black\';font-weight:400">A</span>' +
+    '<span style="font-family:\'Oxanium\';font-weight:800">A</span>' +
+    '<span style="font-family:\'Rubik Glitch\';font-weight:400">A</span>';
+  document.body.appendChild(div);
+  return div;
+}
+
+function loadFonts() {
+  const div = triggerFonts();
+  if (document.fonts && document.fonts.load) {
+    Promise.all(FONT_SPECS.map(s => document.fonts.load(s).catch(() => null)))
+      .finally(() => {
+        if (div.parentNode) div.parentNode.removeChild(div);
+      });
+  } else {
+    setTimeout(() => {
+      if (div.parentNode) div.parentNode.removeChild(div);
+    }, 1500);
+  }
+}
+
+loadFonts();
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => loadFonts());
+}
+window.addEventListener('load', loadFonts);
+</script>
+</body>
+</html>
