@@ -1,1323 +1,1280 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NICKFORGE — генератор никнеймов</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318181B'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23EAE0D5' font-family='sans-serif' font-weight='900' font-size='38'%3EN%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700&family=JetBrains+Mono:wght@600;700&family=Syne:wght@800&family=Dela+Gothic+One&family=Archivo+Black&family=Oxanium:wght@800&family=Rubik+Glitch&display=swap" rel="stylesheet">
-<style>
-:root{
-  --background: oklch(0.9821 0 0);
-  --foreground: oklch(0.2435 0 0);
-  --card: oklch(0.9911 0 0);
-  --card-foreground: oklch(0.2435 0 0);
-  --popover: oklch(0.9911 0 0);
-  --popover-foreground: oklch(0.2435 0 0);
-  --primary: oklch(0.4341 0.0392 41.9938);
-  --primary-foreground: oklch(1.0000 0 0);
-  --secondary: oklch(0.9200 0.0651 74.3695);
-  --secondary-foreground: oklch(0.3499 0.0685 40.8288);
-  --muted: oklch(0.9521 0 0);
-  --muted-foreground: oklch(0.5032 0 0);
-  --accent: oklch(0.9310 0 0);
-  --accent-foreground: oklch(0.2435 0 0);
-  --border: oklch(0.8822 0 0);
-  --input: oklch(0.8822 0 0);
-  --ring: oklch(0.4341 0.0392 41.9938);
-  --radius: 0.5rem;
-  --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
-  --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.10);
-  --font-display:"Unbounded", system-ui, sans-serif;
-  --font-body:"Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-mono:"JetBrains Mono", ui-monospace, monospace;
-  --font-nick:"Syne", system-ui, sans-serif;
-  --nick-weight:800;
-  --nick-ls:0.06em;
-  --nick-stretch:1.08;
-}
-.dark{
-  --background: oklch(0.1776 0 0);
-  --foreground: oklch(0.9491 0 0);
-  --card: oklch(0.2134 0 0);
-  --card-foreground: oklch(0.9491 0 0);
-  --popover: oklch(0.2134 0 0);
-  --popover-foreground: oklch(0.9491 0 0);
-  --primary: oklch(0.9247 0.0524 66.1732);
-  --primary-foreground: oklch(0.2029 0.0240 200.1962);
-  --secondary: oklch(0.3163 0.0190 63.6992);
-  --secondary-foreground: oklch(0.9247 0.0524 66.1732);
-  --muted: oklch(0.2520 0 0);
-  --muted-foreground: oklch(0.7699 0 0);
-  --accent: oklch(0.2850 0 0);
-  --accent-foreground: oklch(0.9491 0 0);
-  --border: oklch(0.2351 0.0115 91.7467);
-  --input: oklch(0.4017 0 0);
-  --ring: oklch(0.9247 0.0524 66.1732);
-}
-*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-html{scroll-behavior:smooth}
-body{
-  background:var(--background);
-  color:var(--foreground);
-  font-family:var(--font-body);
-  font-weight:500;
-  min-height:100vh;
-  line-height:1.45;
-  transition:background-color .2s ease,color .2s ease;
-}
-button,input{font-family:inherit}
-button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NICKFORGE — генератор никнеймов</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23030011'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23B8B3FF' font-family='sans-serif' font-weight='900' font-size='34'%3EN%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    :root {
+      /* V1 Light Palette */
+      --v1-bg: oklch(0.9821 0 0);
+      --v1-fg: oklch(0.2435 0 0);
+      --v1-card: oklch(0.9911 0 0);
+      --v1-primary: oklch(0.4341 0.0392 41.9938);
+      --v1-primary-fg: oklch(1.0000 0 0);
+      --v1-secondary: oklch(0.9200 0.0651 74.3695);
+      --v1-secondary-fg: oklch(0.3499 0.0685 40.8288);
+      --v1-muted: oklch(0.9521 0 0);
+      --v1-muted-fg: oklch(0.5032 0 0);
+      --v1-border: oklch(0.8822 0 0);
+      --v1-radius: 0.5rem;
+      --nick-font: 'Syne', sans-serif;
+      --nick-scale: 1.08;
+      --ease-ui: cubic-bezier(0.2, 0, 0, 1);
+    }
 
-/* ---------- TOP BAR ---------- */
-.topbar{
-  position:sticky;top:0;z-index:60;
-  background:var(--background);
-  border-bottom:1px solid var(--border);
-  transition:background-color .2s ease,border-color .2s ease;
-}
-.topbar-inner{
-  max-width:1160px;margin:0 auto;padding:12px 20px;
-  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
-}
-.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.brand-logo{
-  font-family:var(--font-display);font-weight:800;font-size:17px;letter-spacing:.03em;line-height:1;
-}
-.brand-badge{
-  font-family:var(--font-mono);font-weight:600;font-size:10px;letter-spacing:.04em;
-  padding:4px 8px;border:1px solid var(--border);border-radius:999px;
-  color:var(--muted-foreground);background:var(--muted);line-height:1;
-}
-.theme-toggle{
-  display:flex;gap:4px;padding:4px;border:1px solid var(--border);
-  border-radius:var(--radius);background:var(--card);
-}
-.theme-toggle button{
-  border:none;background:transparent;color:var(--muted-foreground);
-  font-family:var(--font-mono);font-weight:700;font-size:10px;letter-spacing:.04em;
-  padding:7px 10px;border-radius:calc(var(--radius) - 2px);cursor:pointer;
-  transition:background-color .2s ease,color .2s ease;
-}
-.theme-toggle button.active{background:var(--accent);color:var(--accent-foreground)}
+    html.dark {
+      /* V1 Dark Palette */
+      --v1-bg: oklch(0.1776 0 0);
+      --v1-fg: oklch(0.9491 0 0);
+      --v1-card: oklch(0.2134 0 0);
+      --v1-primary: oklch(0.9247 0.0524 66.1732);
+      --v1-primary-fg: oklch(0.2029 0.0240 200.1962);
+      --v1-secondary: oklch(0.3163 0.0190 63.6992);
+      --v1-secondary-fg: oklch(0.9247 0.0524 66.1732);
+      --v1-muted: oklch(0.2520 0 0);
+      --v1-muted-fg: oklch(0.7699 0 0);
+      --v1-border: oklch(0.2351 0.0115 91.7467);
+    }
 
-/* ---------- LAYOUT ---------- */
-.container{
-  max-width:1160px;margin:0 auto;padding:24px 20px 96px;
-}
-.bento{
-  display:grid;grid-template-columns:minmax(360px,1fr) 1fr;gap:20px;align-items:start;
-}
-.col{display:flex;flex-direction:column;gap:16px;min-width:0}
-.col-left{position:sticky;top:76px}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-/* ---------- CARD ---------- */
-.card{
-  background:var(--card);color:var(--card-foreground);
-  border:1px solid var(--border);border-radius:var(--radius);
-  box-shadow:var(--shadow-sm);padding:20px;
-}
-.card-head{
-  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
-  margin-bottom:14px;flex-wrap:wrap;
-}
-.card-title{
-  font-family:var(--font-display);font-weight:800;font-size:14px;letter-spacing:.03em;
-  line-height:1.15;
-}
-.card-desc{
-  font-family:var(--font-body);font-weight:600;font-size:12px;
-  color:var(--muted-foreground);margin-top:4px;
-}
+    body {
+      min-height: 100vh;
+      font-family: 'Onest', 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      background: #030011;
+      color: #FFFFFF;
+    }
 
-/* ---------- NICK DISPLAY ---------- */
-.nick-stage{
-  background:var(--muted);border:1px solid var(--border);
-  border-radius:var(--radius);padding:18px;
-  display:flex;flex-direction:column;gap:14px;
-}
-.nick-top{
-  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
-}
-.nick-label{
-  font-family:var(--font-mono);font-weight:700;font-size:10px;letter-spacing:.06em;
-  text-transform:uppercase;color:var(--muted-foreground);
-}
-.nick-actions{display:flex;gap:6px;flex-shrink:0}
-.icon-btn{
-  width:38px;height:38px;border:1px solid var(--border);border-radius:calc(var(--radius) - 2px);
-  background:var(--card);color:var(--foreground);
-  display:grid;place-items:center;cursor:pointer;
-  transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .15s cubic-bezier(.2,0,0,1);
-}
-.icon-btn:hover{background:var(--accent);color:var(--accent-foreground)}
-.icon-btn:active{transform:scale(.95)}
-.icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.icon-btn.active{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
-.icon-btn.active svg{fill:currentColor}
+    .hidden {
+      display: none !important;
+    }
 
-.nick-value{
-  font-family:var(--font-nick);
-  font-weight:var(--nick-weight);
-  letter-spacing:var(--nick-ls);
-  font-size:clamp(32px, 5.8vw, 56px);
-  line-height:1.05;
-  word-break:break-word;
-  cursor:pointer;
-  display:inline-block;
-  transform:scaleX(var(--nick-stretch));
-  transform-origin:left center;
-  transition:color .2s ease, opacity .2s ease;
-  padding-right:6px;
-}
-.nick-value:hover{color:var(--primary)}
-.nick-meta{
-  font-family:var(--font-mono);font-weight:600;font-size:10.5px;
-  color:var(--muted-foreground);letter-spacing:.02em;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
+    /* =========================================================
+       VERSION SELECTOR OVERLAY (V1 vs V2 само пис)
+       ========================================================= */
+    .selector-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: #030011;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow: hidden;
+      animation: fadeIn 0.35s var(--ease-ui);
+    }
 
-/* ---------- FONT PILLS ---------- */
-.font-pills{
-  display:flex;gap:6px;flex-wrap:wrap;
-}
-.font-pill{
-  border:1px solid var(--border);background:var(--card);color:var(--muted-foreground);
-  font-family:var(--font-body);font-weight:700;font-size:11px;
-  padding:7px 10px;border-radius:999px;cursor:pointer;
-  transition:background-color .2s ease,color .2s ease,border-color .2s ease;
-  white-space:nowrap;
-}
-.font-pill:hover{color:var(--foreground);background:var(--accent)}
-.font-pill.active{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
 
-/* ---------- BUTTONS ---------- */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  height:40px;padding:0 16px;border:1px solid var(--border);
-  border-radius:var(--radius);background:var(--card);color:var(--foreground);
-  font-family:var(--font-display);font-weight:800;font-size:10.5px;
-  letter-spacing:.04em;text-transform:uppercase;cursor:pointer;
-  transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .15s cubic-bezier(.2,0,0,1),filter .2s ease;
-  white-space:nowrap;
-}
-.btn:hover{background:var(--accent);color:var(--accent-foreground)}
-.btn:active{transform:scale(.98)}
-.btn-primary{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
-.btn-primary:hover{filter:brightness(1.05);background:var(--primary);color:var(--primary-foreground)}
-.btn-sm{height:34px;padding:0 12px;font-size:9.5px}
-.btn-block{width:100%}
+    .sel-orb-1 {
+      position: absolute;
+      width: 480px;
+      height: 440px;
+      left: -120px;
+      top: -110px;
+      border-radius: 50%;
+      background: #6875FF;
+      opacity: 0.35;
+      filter: blur(110px);
+      pointer-events: none;
+    }
 
-/* ---------- GENERATE ROW ---------- */
-.gen-row{display:flex;gap:8px}
-.gen-row .btn-primary{flex:1;height:52px;font-size:12px}
-.gen-row .btn-sm{height:52px;width:52px;padding:0;font-size:12px}
+    .sel-orb-2 {
+      position: absolute;
+      width: 500px;
+      height: 460px;
+      right: -120px;
+      bottom: -120px;
+      border-radius: 50%;
+      background: #8569FF;
+      opacity: 0.42;
+      filter: blur(120px);
+      pointer-events: none;
+    }
 
-/* ---------- BATCH ---------- */
-.batch{
-  display:none;
-  margin-top:14px;
-}
-.batch.visible{display:block}
-.batch-head{
-  font-family:var(--font-mono);font-weight:700;font-size:10px;letter-spacing:.05em;
-  text-transform:uppercase;color:var(--muted-foreground);margin-bottom:8px;
-}
-.batch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.batch-card{
-  border:1px solid var(--border);background:var(--card);color:var(--foreground);
-  border-radius:calc(var(--radius) - 2px);padding:10px 8px;text-align:center;
-  font-family:var(--font-nick);font-weight:var(--nick-weight);
-  font-size:13.5px;letter-spacing:var(--nick-ls);
-  cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  transition:background-color .2s ease,border-color .2s ease,color .2s ease;
-}
-.batch-card:hover{border-color:var(--primary);background:var(--accent)}
-.batch-card:active{transform:scale(.98)}
+    .selector-box {
+      width: 100%;
+      max-width: 760px;
+      background: rgba(217, 217, 217, 0.06);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 40px;
+      padding: 40px 36px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
 
-/* ---------- COLLECTION ---------- */
-.col-tabs{
-  display:flex;gap:4px;padding:4px;border:1px solid var(--border);
-  border-radius:var(--radius);background:var(--card);margin-bottom:12px;
-  flex-wrap:wrap;
-}
-.col-tab{
-  border:none;background:transparent;color:var(--muted-foreground);
-  font-family:var(--font-body);font-weight:700;font-size:11px;
-  padding:7px 11px;border-radius:calc(var(--radius) - 2px);cursor:pointer;
-  transition:background-color .2s ease,color .2s ease;flex:1;white-space:nowrap;
-}
-.col-tab:hover{color:var(--foreground)}
-.col-tab.active{background:var(--accent);color:var(--accent-foreground)}
-.pill-list{display:flex;flex-wrap:wrap;gap:6px;min-height:28px}
-.pill{
-  border:1px solid var(--border);background:var(--muted);color:var(--foreground);
-  font-family:var(--font-mono);font-weight:600;font-size:11px;
-  padding:6px 9px;border-radius:calc(var(--radius) - 2px);cursor:pointer;
-  transition:background-color .2s ease,border-color .2s ease,color .2s ease;
-  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-}
-.pill:hover{border-color:var(--primary);background:var(--accent)}
-.empty-note{
-  font-family:var(--font-body);font-weight:600;font-size:11.5px;
-  color:var(--muted-foreground);
-}
-.col-actions{
-  display:flex;justify-content:flex-end;margin-top:10px;
-}
+    .selector-brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: #B8B3FF;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
 
-/* ---------- CHIPS (Категории) ---------- */
-.chip-row{display:flex;flex-wrap:wrap;gap:6px}
-.chip{
-  display:inline-flex;align-items:center;gap:6px;
-  border:1px solid var(--border);background:transparent;color:var(--muted-foreground);
-  font-family:var(--font-body);font-weight:600;font-size:12px;
-  padding:7px 11px;border-radius:calc(var(--radius) - 2px);
-  cursor:pointer;user-select:none;
-  transition:background-color .2s ease,color .2s ease,border-color .2s ease;
-}
-.chip:hover{background:var(--accent);color:var(--accent-foreground)}
-.chip.active{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
-.chip .check{display:none;font-size:12px;font-weight:800;line-height:1}
-.chip.active .check{display:inline}
+    .selector-heading {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 800;
+      font-size: clamp(22px, 4vw, 30px);
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
 
-/* ---------- BASE INPUT ---------- */
-.field-label{
-  font-family:var(--font-mono);font-weight:700;font-size:10px;letter-spacing:.05em;
-  text-transform:uppercase;color:var(--muted-foreground);margin-bottom:8px;display:block;
-}
-.input-with-btn{display:flex;gap:8px}
-.text-input{
-  width:100%;height:42px;border:1px solid var(--input);background:var(--background);
-  color:var(--foreground);border-radius:calc(var(--radius) - 2px);
-  padding:0 12px;font-family:var(--font-body);font-weight:600;font-size:13px;outline:none;
-  transition:border-color .2s ease,box-shadow .2s ease;
-}
-.text-input::placeholder{color:var(--muted-foreground)}
-.text-input:focus{border-color:var(--ring)}
-.input-with-btn .text-input{flex:1}
+    .selector-sub {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 28px;
+    }
 
-/* ---------- SETTINGS ---------- */
-.settings-list{display:flex;flex-direction:column}
-.set-row{
-  display:flex;align-items:center;gap:14px;padding:12px 0;
-  border-bottom:1px solid var(--border);
-}
-.set-row:first-child{padding-top:0}
-.set-row:last-child{border-bottom:none;padding-bottom:0}
-.set-ico{
-  width:38px;height:38px;flex:0 0 38px;border-radius:calc(var(--radius) - 2px);
-  background:var(--muted);color:var(--foreground);
-  display:grid;place-items:center;
-}
-.set-ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.set-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.set-title{font-family:var(--font-body);font-weight:700;font-size:13px;line-height:1.2}
-.set-sub{font-family:var(--font-body);font-weight:600;font-size:11px;color:var(--muted-foreground);line-height:1.3}
-.set-ctrl{flex-shrink:0}
+    .version-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
 
-.switch{position:relative;width:48px;height:28px;flex:0 0 48px;cursor:pointer;display:inline-block}
-.switch input{position:absolute;opacity:0;width:1px;height:1px}
-.switch .track{
-  position:absolute;inset:0;border-radius:999px;
-  background:var(--muted);border:1px solid var(--border);
-  transition:background-color .2s ease,border-color .2s ease;
-}
-.switch .thumb{
-  position:absolute;top:50%;left:4px;width:18px;height:18px;border-radius:50%;
-  background:var(--muted-foreground);transform:translateY(-50%);
-  transition:left .2s cubic-bezier(.2,0,0,1),background-color .2s ease;
-}
-.switch input:checked + .track{background:var(--primary);border-color:var(--primary)}
-.switch input:checked + .track .thumb{left:24px;background:var(--primary-foreground)}
+    @media (max-width: 640px) {
+      .version-cards {
+        grid-template-columns: 1fr;
+      }
+      .selector-box {
+        padding: 28px 20px;
+        border-radius: 28px;
+      }
+    }
 
-.slider-ctrl{display:flex;align-items:center;gap:8px}
-.slider-val{
-  font-family:var(--font-mono);font-weight:700;font-size:11px;
-  color:var(--primary);min-width:26px;text-align:right;
-  font-variant-numeric:tabular-nums;
-}
-input[type="range"]{
-  -webkit-appearance:none;appearance:none;
-  width:120px;max-width:100%;height:6px;border-radius:999px;
-  background:linear-gradient(to right,var(--primary) var(--fill,50%),var(--muted) var(--fill,50%));
-  outline:none;cursor:pointer;
-}
-input[type="range"]::-webkit-slider-thumb{
-  -webkit-appearance:none;appearance:none;
-  width:18px;height:18px;border-radius:50%;
-  background:var(--card);border:2px solid var(--primary);cursor:pointer;
-  transition:transform .15s cubic-bezier(.2,0,0,1);
-}
-input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.12)}
-input[type="range"]::-moz-range-thumb{
-  width:14px;height:14px;border-radius:50%;
-  background:var(--card);border:2px solid var(--primary);cursor:pointer;
-}
+    .ver-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 28px;
+      padding: 28px 22px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: center;
+      color: #FFFFFF;
+      transition: all 0.22s var(--ease-ui);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    }
 
-/* ---------- FOOTER ---------- */
-.footer{
-  max-width:1160px;margin:0 auto;padding:0 20px 32px;
-  font-family:var(--font-mono);font-weight:600;font-size:10.5px;
-  color:var(--muted-foreground);letter-spacing:.02em;
-  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
-}
+    .ver-card:hover {
+      background: rgba(133, 105, 255, 0.22);
+      border-color: #B8B3FF;
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(133, 105, 255, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
 
-/* ---------- SNACKBAR ---------- */
-.snackbar{
-  position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(90px);
-  background:var(--foreground);color:var(--background);
-  border:1px solid var(--border);border-radius:var(--radius);
-  padding:11px 15px;font-family:var(--font-body);font-weight:700;font-size:12.5px;
-  opacity:0;pointer-events:none;z-index:120;
-  transition:transform .25s cubic-bezier(.2,0,0,1),opacity .2s ease;
-  max-width:calc(100vw - 32px);text-align:center;
-}
-.snackbar.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .ver-card:active {
+      transform: scale(0.97);
+    }
 
-/* ---------- RESPONSIVE ---------- */
-@media (max-width:900px){
-  .bento{grid-template-columns:1fr}
-  .col-left{position:static}
-}
-@media (max-width:600px){
-  .topbar-inner{padding:10px 14px}
-  .container{padding:16px 14px 64px}
-  .card{padding:16px}
-  .batch-grid{grid-template-columns:1fr 1fr}
-  .nick-value{font-size:clamp(28px, 8vw, 44px)}
-  .set-row{flex-wrap:wrap}
-  .set-ctrl{width:100%;margin-left:52px}
-  input[type="range"]{width:100%}
-  .col-left{top:auto}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
-}
-</style>
+    .ver-title {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 800;
+      font-size: 36px;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+    }
+
+    .ver-badge {
+      font-family: 'Onest', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #E2E0FF;
+    }
+
+    .ver-card.v2-card .ver-badge {
+      background: rgba(133, 105, 255, 0.32);
+      border-color: #B8B3FF;
+      color: #FFFFFF;
+      box-shadow: 0 0 16px rgba(133, 105, 255, 0.45);
+    }
+
+    .ver-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* Floating Switcher Button (when inside V1 or V2) */
+    .switch-ver-btn {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(217, 217, 217, 0.08);
+      backdrop-filter: blur(16px);
+      color: inherit;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .switch-ver-btn:hover {
+      border-color: #B8B3FF;
+      background: rgba(133, 105, 255, 0.25);
+    }
+
+    /* =========================================================
+       VIEW 1: CRAKZZTEAM STUDIO EDITION
+       ========================================================= */
+    #view-v1 {
+      min-height: 100vh;
+      background-color: var(--v1-bg);
+      color: var(--v1-fg);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding: 20px 24px 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: background-color 0.2s var(--ease-ui), color 0.2s var(--ease-ui);
+    }
+
+    .v1-container {
+      width: 100%;
+      max-width: 1160px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .v1-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .v1-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .v1-logo {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.03em;
+    }
+
+    .v1-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--v1-radius);
+      background: var(--v1-secondary);
+      color: var(--v1-secondary-fg);
+      border: 1px solid var(--v1-border);
+    }
+
+    .v1-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .v1-theme-seg {
+      display: inline-flex;
+      background: var(--v1-card);
+      padding: 3px;
+      border-radius: var(--v1-radius);
+      border: 1px solid var(--v1-border);
+    }
+
+    .v1-theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--v1-muted-fg);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 5px 12px;
+      border-radius: calc(var(--v1-radius) - 2px);
+      cursor: pointer;
+    }
+
+    .v1-theme-btn.active {
+      background: var(--v1-primary);
+      color: var(--v1-primary-fg);
+    }
+
+    .v1-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .v1-grid { grid-template-columns: 1fr; }
+    }
+
+    .v1-card {
+      background: var(--v1-card);
+      border: 1px solid var(--v1-border);
+      border-radius: calc(var(--v1-radius) + 4px);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .v1-stage {
+      background: var(--v1-muted);
+      border: 1px solid var(--v1-border);
+      border-radius: var(--v1-radius);
+      padding: 28px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .v1-stage-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .v1-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--v1-muted-fg);
+    }
+
+    .v1-icon-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .v1-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--v1-radius);
+      border: 1px solid var(--v1-border);
+      background: var(--v1-card);
+      color: var(--v1-fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .v1-icon-btn.fav-active {
+      background: var(--v1-primary);
+      color: var(--v1-primary-fg);
+    }
+
+    .v1-nick {
+      font-family: var(--nick-font);
+      font-weight: 800;
+      font-size: clamp(32px, 4.5vw, 50px);
+      letter-spacing: 0.05em;
+      transform: scaleX(var(--nick-scale));
+      cursor: pointer;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      transition: opacity 0.12s ease;
+    }
+
+    .v1-font-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .v1-font-btn {
+      border: 1px solid var(--v1-border);
+      background: var(--v1-card);
+      color: var(--v1-muted-fg);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: var(--v1-radius);
+      cursor: pointer;
+    }
+
+    .v1-font-btn.active {
+      background: var(--v1-primary);
+      color: var(--v1-primary-fg);
+      border-color: var(--v1-primary);
+    }
+
+    .v1-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    .v1-gen-btn {
+      height: 50px;
+      border-radius: var(--v1-radius);
+      border: none;
+      background: var(--v1-primary);
+      color: var(--v1-primary-fg);
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .v1-batch-btn {
+      height: 50px;
+      padding: 0 20px;
+      border-radius: var(--v1-radius);
+      border: 1px solid var(--v1-border);
+      background: var(--v1-secondary);
+      color: var(--v1-secondary-fg);
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .v1-batch-grid {
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .v1-batch-grid.visible { display: grid; }
+
+    .v1-batch-item {
+      background: var(--v1-muted);
+      border: 1px solid var(--v1-border);
+      border-radius: var(--v1-radius);
+      padding: 10px;
+      font-family: var(--nick-font);
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--v1-fg);
+      cursor: pointer;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .v1-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--v1-muted-fg);
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .v1-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .v1-chip {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--v1-radius);
+      border: 1px solid var(--v1-border);
+      background: var(--v1-secondary);
+      color: var(--v1-secondary-fg);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .v1-chip.active {
+      background: var(--v1-primary);
+      color: var(--v1-primary-fg);
+      border-color: var(--v1-primary);
+    }
+
+    .v1-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .v1-input {
+      flex: 1;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: var(--v1-radius);
+      border: 1px solid var(--v1-border);
+      background: var(--v1-muted);
+      color: var(--v1-fg);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .v1-setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .v1-setting-row h4 { font-size: 14px; font-weight: 600; }
+    .v1-setting-row p { font-size: 12px; color: var(--v1-muted-fg); }
+
+    .v1-saved-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .v1-saved-pill {
+      padding: 6px 12px;
+      border-radius: var(--v1-radius);
+      border: 1px solid var(--v1-border);
+      background: var(--v1-muted);
+      color: var(--v1-fg);
+      font-family: var(--nick-font);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       VIEW 2: V2 САМО ПИС (YOUR FIGMA LIQUID GLASS DESIGN)
+       ========================================================= */
+    #view-v2 {
+      background-color: #030011;
+      color: #FFFFFF;
+      font-family: 'Onest', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 20px 40px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .v2-ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: #030011;
+    }
+
+    .v2-orb {
+      position: absolute;
+      border-radius: 9999px;
+      animation: pulseFloat 12s ease-in-out infinite alternate;
+    }
+
+    .v2-orb-1 { width: 520px; height: 460px; left: -140px; top: -130px; background: #060E3D; filter: blur(100px); }
+    .v2-orb-2 { width: 260px; height: 260px; left: -40px; top: -40px; background: #6875FF; filter: blur(105px); animation-delay: -3s; }
+    .v2-orb-3 { width: 190px; height: 170px; left: -80px; top: -60px; background: #D9D9D9; opacity: 0.65; filter: blur(95px); animation-delay: -6s; }
+    .v2-orb-4 { width: 540px; height: 480px; right: -120px; bottom: -140px; background: rgba(97, 53, 255, 0.45); filter: blur(110px); animation-delay: -2s; }
+    .v2-orb-5 { width: 420px; height: 400px; right: -80px; bottom: -110px; background: #8569FF; filter: blur(140px); animation-delay: -5s; }
+    .v2-orb-6 { width: 230px; height: 220px; right: -50px; bottom: -60px; background: rgba(217, 217, 217, 0.65); filter: blur(105px); animation-delay: -8s; }
+
+    @keyframes pulseFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, -22px) scale(1.1); }
+    }
+
+    .v2-header {
+      position: fixed;
+      top: 24px;
+      left: 36px;
+      right: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 10;
+    }
+
+    @media (max-width: 640px) {
+      .v2-header { top: 18px; left: 18px; right: 18px; }
+    }
+
+    .v2-logo {
+      color: #B8B3FF;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(22px, 3vw, 28px);
+      letter-spacing: 0.02em;
+      text-shadow: 0 0 32px rgba(133, 105, 255, 0.45);
+      user-select: none;
+    }
+
+    .v2-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 780px;
+      background: rgba(217, 217, 217, 0.08);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border-radius: 56px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+      padding: 34px 42px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .v2-card { padding: 26px 18px 30px; border-radius: 36px; }
+    }
+
+    .v2-title {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 700;
+      font-size: clamp(22px, 3.5vw, 28px);
+      color: #FFFFFF;
+      text-align: center;
+    }
+
+    .v2-subtitle {
+      font-family: 'Onest', sans-serif;
+      font-weight: 400;
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 4px;
+      margin-bottom: 16px;
+    }
+
+    .v2-result-box {
+      width: 100%;
+      max-width: 560px;
+      height: 72px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      border-radius: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.17);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 24px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s var(--ease-ui);
+    }
+
+    .v2-result-box:hover {
+      border-color: rgba(184, 179, 255, 0.55);
+      box-shadow: 0 0 28px rgba(133, 105, 255, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+
+    .v2-result-text {
+      font-family: 'Onest', sans-serif;
+      font-weight: 800;
+      font-size: clamp(24px, 4vw, 34px);
+      color: #FFFFFF;
+      letter-spacing: 0.03em;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: opacity 0.14s ease, transform 0.18s var(--ease-ui), filter 0.14s ease;
+    }
+
+    .v2-result-text.animating {
+      opacity: 0.2;
+      filter: blur(4px);
+      transform: scale(0.94);
+    }
+
+    .v2-copy-badge {
+      position: absolute;
+      right: 18px;
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(184, 179, 255, 0.65);
+      pointer-events: none;
+    }
+
+    @media (max-width: 540px) {
+      .v2-copy-badge { display: none; }
+    }
+
+    .v2-workspace {
+      width: 100%;
+      max-width: 660px;
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 700px) {
+      .v2-workspace { grid-template-columns: 1fr; gap: 18px; }
+    }
+
+    .v2-left-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .v2-btn-gen {
+      width: 100%;
+      max-width: 290px;
+      height: 58px;
+      border-radius: 40px;
+      background: rgba(217, 217, 217, 0.08);
+      backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      font-family: 'Onest', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-ui);
+    }
+
+    .v2-btn-gen:hover {
+      background: rgba(133, 105, 255, 0.28);
+      border-color: #B8B3FF;
+      box-shadow: 0 0 28px rgba(133, 105, 255, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    }
+
+    .v2-btn-gen:active { transform: scale(0.96); }
+
+    .v2-toggles {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .v2-pill {
+      height: 44px;
+      padding: 0 10px;
+      border-radius: 40px;
+      background: rgba(217, 217, 217, 0.06);
+      backdrop-filter: blur(25px);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      color: rgba(255, 255, 255, 0.88);
+      font-family: 'Onest', sans-serif;
+      font-weight: 500;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.18s var(--ease-ui);
+      white-space: nowrap;
+    }
+
+    .v2-pill.active, .v2-style.active {
+      background: rgba(133, 105, 255, 0.32);
+      border-color: #B8B3FF;
+      color: #FFFFFF;
+      box-shadow: 0 0 18px rgba(133, 105, 255, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+
+    .v2-styles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .v2-style {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 40px;
+      background: rgba(217, 217, 217, 0.06);
+      backdrop-filter: blur(25px);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      color: rgba(255, 255, 255, 0.85);
+      font-family: 'Onest', sans-serif;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.18s var(--ease-ui);
+      white-space: nowrap;
+    }
+
+    .v2-style:nth-child(5) { grid-column: 2; }
+    @media (max-width: 700px) { .v2-style:nth-child(5) { grid-column: auto; } }
+
+    /* Shared Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: rgba(16, 14, 34, 0.92);
+      backdrop-filter: blur(20px);
+      border: 1px solid #B8B3FF;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 11px 22px;
+      border-radius: 9999px;
+      box-shadow: 0 0 24px rgba(133, 105, 255, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s var(--ease-ui);
+      z-index: 1000;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
 </head>
-<body class="dark">
+<body>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand">
-      <div class="brand-logo">NICKFORGE</div>
-      <span class="brand-badge">CRAKZZTEAM EDITION</span>
-    </div>
-    <div class="theme-toggle" id="themeToggle" role="group" aria-label="Тема">
-      <button type="button" data-theme-btn="dark" class="active">DARK</button>
-      <button type="button" data-theme-btn="light">LIGHT</button>
+  <!-- =========================================================
+       Стартовый экран выбора: v1 или v2 (само пис)
+       ========================================================= -->
+  <div id="versionSelector" class="selector-overlay">
+    <div class="sel-orb-1"></div>
+    <div class="sel-orb-2"></div>
+
+    <div class="selector-box">
+      <div class="selector-brand">NICKFORGE // CRAKZZTEAM</div>
+      <h1 class="selector-heading">выбери версию интерфейса</h1>
+      <p class="selector-sub">переключить режим можно в любой момент в шапке сайта</p>
+
+      <div class="version-cards">
+        <!-- Карточка V1 -->
+        <button class="ver-card" onclick="selectVersion('v1')">
+          <div class="ver-title">v1</div>
+          <span class="ver-badge">CRAKZZTEAM EDITION</span>
+          <p class="ver-desc">Полная студийная версия: выбор шрифтов, пакет ×6, своя основа, лимит длины и история</p>
+        </button>
+
+        <!-- Карточка V2 (само пис) -->
+        <button class="ver-card v2-card" onclick="selectVersion('v2')">
+          <div class="ver-title">v2</div>
+          <span class="ver-badge">само пис</span>
+          <p class="ver-desc">Авторский интерфейс Liquid Glass из Figma со световыми сферами и быстрыми капсулами</p>
+        </button>
+      </div>
     </div>
   </div>
-</header>
 
-<main class="container">
-  <div class="bento">
-
-    <!-- ЛЕВАЯ КОЛОНКА -->
-    <section class="col col-left">
-      <div class="card">
-        <div class="nick-stage">
-          <div class="nick-top">
-            <span class="nick-label">СГЕНЕРИРОВАННЫЙ НИК</span>
-            <div class="nick-actions">
-              <button class="icon-btn" id="favBtn" type="button" aria-label="В избранное" title="В избранное">
-                <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.33-9.02C.9 8.2 2.6 4.5 6.2 4.5c2 0 3.8 1.2 4.8 3 1-1.8 2.8-3 4.8-3 3.6 0 5.3 3.7 3.53 7.48C19 16.65 12 21 12 21z"/></svg>
-              </button>
-              <button class="icon-btn" id="copyBtn" type="button" aria-label="Копировать" title="Копировать">
-                <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-              </button>
-            </div>
-          </div>
-          <div class="nick-value" id="nickValue" title="Нажми, чтобы скопировать">str3etr0t</div>
-          <div class="nick-meta" id="nickMeta">УЛИЦА / АНДЕГРАУНД · L33T</div>
+  <!-- =========================================================
+       РЕЖИМ V1: CRAKZZTEAM EDITION
+       ========================================================= -->
+  <div id="view-v1" class="hidden">
+    <div class="v1-container">
+      <header class="v1-topbar">
+        <div class="v1-brand-group">
+          <span class="v1-logo">NICKFORGE</span>
+          <span class="v1-badge">CRAKZZTEAM EDITION</span>
         </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Шрифт предпросмотра</div>
-            <div class="card-desc">Мгновенное переключение начертания</div>
+        <div class="v1-controls-right">
+          <button class="switch-ver-btn" onclick="openSelector()">v1 / v2</button>
+          <div class="v1-theme-seg">
+            <button class="v1-theme-btn active" data-v1-theme="dark">DARK</button>
+            <button class="v1-theme-btn" data-v1-theme="light">LIGHT</button>
           </div>
         </div>
-        <div class="font-pills" id="fontPills"></div>
-      </div>
+      </header>
 
-      <div class="card">
-        <div class="gen-row">
-          <button class="btn btn-primary" id="genBtn" type="button">СГЕНЕРИРОВАТЬ НИК</button>
-          <button class="btn" id="gen6Btn" type="button" aria-label="Пакет из 6 ников" title="Пакет из 6 ников">×6</button>
-        </div>
-        <div class="batch" id="batch">
-          <div class="batch-head">Быстрый выбор — нажми на карточку</div>
-          <div class="batch-grid" id="batchGrid"></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="col-tabs" id="colTabs">
-          <button class="col-tab active" data-tab="recent" type="button" id="tabRecent">Недавние (0)</button>
-          <button class="col-tab" data-tab="fav" type="button" id="tabFav">Избранное (0)</button>
-        </div>
-        <div class="pill-list" id="colList"></div>
-        <div class="col-actions">
-          <button class="btn btn-sm" id="clearBtn" type="button">Очистить</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ПРАВАЯ КОЛОНКА -->
-    <section class="col">
-
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Категории</div>
-            <div class="card-desc">Можно выбрать одну или несколько</div>
-          </div>
-        </div>
-        <div class="chip-row" id="catChips"></div>
-
-        <div style="margin-top:18px">
-          <label class="field-label" for="baseInput">Своё слово-основа</label>
-          <div class="input-with-btn">
-            <input class="text-input" id="baseInput" type="text" maxlength="24" placeholder="например, block или knife" autocomplete="off" spellcheck="false">
-            <button class="btn btn-sm" id="baseReset" type="button">Сброс</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Тонкая настройка</div>
-            <div class="card-desc">Поведение генератора</div>
-          </div>
-        </div>
-
-        <div class="settings-list">
-
-          <div class="set-row">
-            <div class="set-ico">
-              <svg viewBox="0 0 24 24"><path d="M6 8h4M8 8v8"/><path d="M14 16c2 0 3-1 3-2.5S16 11 14.5 11 12 12 12 13"/></svg>
-            </div>
-            <div class="set-txt">
-              <div class="set-title">L33T-стиль</div>
-              <div class="set-sub">e→3, o→0, l→1, a→4, i→1, s→5, t→7</div>
-            </div>
-            <div class="set-ctrl">
-              <label class="switch"><input type="checkbox" id="swLeet" checked><span class="track"><span class="thumb"></span></span></label>
-            </div>
-          </div>
-
-          <div class="set-row">
-            <div class="set-ico">
-              <svg viewBox="0 0 24 24"><path d="M6 18V12M12 18V8M18 18V4"/></svg>
-            </div>
-            <div class="set-txt">
-              <div class="set-title">Плотность L33T-цифр</div>
-              <div class="set-sub">1 — лёгкая · 2 — умеренная · 3 — максимальная</div>
-            </div>
-            <div class="set-ctrl">
-              <div class="slider-ctrl">
-                <span class="slider-val" id="densityVal">2</span>
-                <input type="range" id="density" min="1" max="3" step="1" value="2">
+      <div class="v1-grid">
+        <!-- Left -->
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <section class="v1-card">
+            <div class="v1-stage">
+              <div class="v1-stage-top">
+                <span id="v1Meta" class="v1-meta">УЛИЦА / АНДЕГРАУНД · L33T</span>
+                <div class="v1-icon-actions">
+                  <button id="v1FavBtn" class="v1-icon-btn" title="В избранное">♥</button>
+                  <button id="v1CopyBtn" class="v1-icon-btn" title="Скопировать">⧉</button>
+                </div>
+              </div>
+              <div id="v1Nick" class="v1-nick" title="Нажми, чтобы скопировать">str3etr0t</div>
+              <div class="v1-font-row">
+                <button class="v1-font-btn active" data-font="'Syne', sans-serif" data-scale="1.08">Syne 800</button>
+                <button class="v1-font-btn" data-font="'Unbounded', sans-serif" data-scale="1.03">Unbounded 800</button>
+                <button class="v1-font-btn" data-font="'Dela Gothic One', sans-serif" data-scale="1.02">Dela Gothic</button>
+                <button class="v1-font-btn" data-font="'Rubik Glitch', sans-serif" data-scale="1.0">Rubik Glitch</button>
               </div>
             </div>
-          </div>
 
-          <div class="set-row">
-            <div class="set-ico">
-              <svg viewBox="0 0 24 24"><path d="M4 12h16M4 12l3-3M4 12l3 3M20 12l-3-3M20 12l-3 3"/></svg>
+            <div class="v1-actions">
+              <button id="v1GenBtn" class="v1-gen-btn">СГЕНЕРИРОВАТЬ НИК</button>
+              <button id="v1BatchBtn" class="v1-batch-btn">×6</button>
             </div>
-            <div class="set-txt">
-              <div class="set-title">Максимум символов</div>
-              <div class="set-sub">Ограничение длины ника</div>
-            </div>
-            <div class="set-ctrl">
-              <div class="slider-ctrl">
-                <span class="slider-val" id="maxLenVal">12</span>
-                <input type="range" id="maxLen" min="6" max="16" step="1" value="12">
-              </div>
-            </div>
-          </div>
+            <div id="v1BatchGrid" class="v1-batch-grid"></div>
+          </section>
 
-          <div class="set-row">
-            <div class="set-ico">
-              <svg viewBox="0 0 24 24"><path d="M7 17L12 7l5 10M9 14h6"/></svg>
+          <section class="v1-card">
+            <div class="v1-label">
+              <span>Недавние (<span id="v1HistCount">1</span>) / Избранное (<span id="v1FavCount">0</span>)</span>
+              <button id="v1ToggleTab" class="v1-font-btn">Показать избранное</button>
             </div>
-            <div class="set-txt">
-              <div class="set-title">CAPS LOCK</div>
-              <div class="set-sub">Верхний регистр</div>
-            </div>
-            <div class="set-ctrl">
-              <label class="switch"><input type="checkbox" id="swCaps"><span class="track"><span class="thumb"></span></span></label>
-            </div>
-          </div>
+            <div id="v1SavedList" class="v1-saved-list"></div>
+          </section>
+        </div>
 
-          <div class="set-row">
-            <div class="set-ico">
-              <svg viewBox="0 0 24 24"><circle cx="6" cy="15" r="1.4" fill="currentColor" stroke="none"/><path d="M10 10h9M10 19h6"/></svg>
+        <!-- Right -->
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <section class="v1-card">
+            <div class="v1-label">Категории</div>
+            <div class="v1-chips" id="v1Chips">
+              <button class="v1-chip active" data-cat="street">Улица / Андеграунд</button>
+              <button class="v1-chip active" data-cat="dark">Мрак / Оккульт</button>
+              <button class="v1-chip" data-cat="aesthetic">Эстетика / cutteal</button>
+              <button class="v1-chip" data-cat="cyber">Кибер / Глитч</button>
+              <button class="v1-chip" data-cat="short">Короткие теги</button>
+              <button class="v1-chip active" data-cat="compound">Двойные связки</button>
             </div>
-            <div class="set-txt">
-              <div class="set-title">Стильные разделители</div>
-              <div class="set-sub">Редкое добавление точки или подчёркивания между словами</div>
+            <div class="v1-input-row">
+              <input id="v1CustomRoot" class="v1-input" placeholder="Своё слово-основа..." maxlength="14" />
+              <button id="v1ClearRoot" class="v1-font-btn">Сброс</button>
             </div>
-            <div class="set-ctrl">
-              <label class="switch"><input type="checkbox" id="swSep" checked><span class="track"><span class="thumb"></span></span></label>
-            </div>
-          </div>
+          </section>
 
+          <section class="v1-card">
+            <div class="v1-label">Тонкая настройка</div>
+            <div class="v1-setting-row">
+              <div><h4>L33T-стиль</h4><p>e→3, o→0, l→1, a→4</p></div>
+              <input type="checkbox" id="v1Leet" checked style="width:20px; height:20px;" />
+            </div>
+            <div class="v1-setting-row">
+              <div><h4>Плотность L33T (<span id="v1DensVal">2</span>)</h4><p>1 — лёгкая · 2 — умеренная · 3 — макс</p></div>
+              <input type="range" id="v1Density" min="1" max="3" value="2" />
+            </div>
+            <div class="v1-setting-row">
+              <div><h4>Максимум символов (<span id="v1LenVal">12</span>)</h4><p>Ограничение длины ника</p></div>
+              <input type="range" id="v1MaxLen" min="6" max="16" value="12" />
+            </div>
+            <div class="v1-setting-row">
+              <div><h4>CAPS LOCK</h4><p>Верхний регистр</p></div>
+              <input type="checkbox" id="v1Caps" style="width:20px; height:20px;" />
+            </div>
+            <div class="v1-setting-row">
+              <div><h4>Стильные разделители</h4><p>Точка или подчёркивание</p></div>
+              <input type="checkbox" id="v1Sep" style="width:20px; height:20px;" />
+            </div>
+          </section>
         </div>
       </div>
-
-    </section>
+    </div>
   </div>
-</main>
 
-<footer class="footer">
-  <span>NICKFORGE — CRAKZZTEAM EDITION</span>
-  <span id="shortcutHint">ПРОБЕЛ — СГЕНЕРИРОВАТЬ</span>
-</footer>
+  <!-- =========================================================
+       РЕЖИМ V2: САМО ПИС (ТВОЙ ДИЗАЙН ИЗ FIGMA)
+       ========================================================= -->
+  <div id="view-v2" class="hidden">
+    <div class="v2-ambient">
+      <div class="v2-orb v2-orb-1"></div>
+      <div class="v2-orb v2-orb-2"></div>
+      <div class="v2-orb v2-orb-3"></div>
+      <div class="v2-orb v2-orb-4"></div>
+      <div class="v2-orb v2-orb-5"></div>
+      <div class="v2-orb v2-orb-6"></div>
+    </div>
 
-<div class="snackbar" id="snackbar"></div>
+    <div class="v2-header">
+      <div class="v2-logo">nick forge</div>
+      <button class="switch-ver-btn" onclick="openSelector()">v1 / v2 (само пис)</button>
+    </div>
 
-<script>
-/* ============================================================
-   СЛОВАРИ
-   ============================================================ */
-const DICT = {
-  street: [
-    'street','block','rot','walk','haze','raw','grim','concrete','dust','tape',
-    'rust','alley','smoke','brick','gutter','asphalt','hood','drift','mud','slab',
-    'curb','iron','crow','diesel','scrap','wreck','chain','drain','grit','hound',
-    'slum','crate','vice','skid','tar','cinder'
-  ],
-  dark: [
-    'void','cult','crypt','phantom','hex','shade','ritual','omen','ash','grave',
-    'dusk','thorn','mire','bleak','curse','gloom','fang','bone','wraith','veil',
-    'abyss','sin','noct','scythe','ghoul','haunt','mourn','shroud','tomb','venom',
-    'blight','hollow','coven','dirge','oblivion'
-  ],
-  cyber: [
-    'zero','byte','null','proxy','glitch','static','core','sync','ghost','wire',
-    'node','crash','ping','root','grid','pulse','ware','codec','data','vortex',
-    'flux','trace','cipher','daemon','kernel','loop','shard','signal','vector',
-    'binary','sector','hack','cache','spoof','synth'
-  ],
-  metal: [
-    'steel','forge','anvil','grind','bolt','valve','piston','oxide','slag','alloy',
-    'rivet','weld','coil','press','shaft','gear','hull','bunker','silo','reactor',
-    'chrome','lead','zinc','cobalt','carbon','rebar','sledge','torch','spark',
-    'soot','smog','kiln'
-  ],
-  nature: [
-    'frost','storm','hail','sleet','mist','fog','swamp','bog','cliff','crag',
-    'ridge','gale','squall','thorn','briar','moss','bark','flint','slate','shale',
-    'obsidian','basalt','magma','ember','tide','trench','rime','thaw','blizzard',
-    'ravine','canyon'
-  ],
-  short: [
-    'rot','hex','ash','raw','sin','mud','fog','vex','nix','kry','zro','blk',
-    'str','dsk','vld','grv','rtx','wlk','crw','shd','glt','byt','nll','crr',
-    'vnm','ghl','slm','drt','irn','tmb','fng','scn'
-  ]
-};
+    <main class="v2-card">
+      <h1 class="v2-title">генератор ников</h1>
+      <div class="v2-subtitle">результат</div>
 
-/* ============================================================
-   КАТЕГОРИИ
-   ============================================================ */
-const CATS = [
-  { key: 'street', label: 'Улица / Андеграунд' },
-  { key: 'dark', label: 'Мрак / Оккульт' },
-  { key: 'cyber', label: 'Кибер / Глитч' },
-  { key: 'metal', label: 'Индустриал / Металл' },
-  { key: 'nature', label: 'Стихия / Мороз' },
-  { key: 'short', label: 'Короткие теги' },
-  { key: 'compound', label: 'Двойные связки' }
-];
-const CAT_LABEL = {};
-CATS.forEach(c => { CAT_LABEL[c.key] = c.label; });
-const ROOT_CATS = ['street', 'dark', 'cyber', 'metal', 'nature'];
+      <div id="v2ResultBox" class="v2-result-box" title="Нажми, чтобы скопировать">
+        <span id="v2ResultText" class="v2-result-text">str3etr0t</span>
+        <span class="v2-copy-badge">копировать</span>
+      </div>
 
-/* ============================================================
-   ШРИФТЫ
-   ============================================================ */
-const FONT_MAP = {
-  syne: {
-    label: 'Syne 800',
-    cssFamily: '"Syne", system-ui, sans-serif',
-    weight: 800,
-    ls: '0.06em',
-    stretch: 1.08
-  },
-  unbounded: {
-    label: 'Unbounded 800',
-    cssFamily: '"Unbounded", system-ui, sans-serif',
-    weight: 800,
-    ls: '0.03em',
-    stretch: 1
-  },
-  dela: {
-    label: 'Dela Gothic One',
-    cssFamily: '"Dela Gothic One", system-ui, sans-serif',
-    weight: 400,
-    ls: '0.02em',
-    stretch: 1
-  },
-  archivo: {
-    label: 'Archivo Black',
-    cssFamily: '"Archivo Black", system-ui, sans-serif',
-    weight: 400,
-    ls: '0.02em',
-    stretch: 1
-  },
-  oxanium: {
-    label: 'Oxanium 800',
-    cssFamily: '"Oxanium", system-ui, sans-serif',
-    weight: 800,
-    ls: '0.03em',
-    stretch: 1
-  },
-  glitch: {
-    label: 'Rubik Glitch',
-    cssFamily: '"Rubik Glitch", system-ui, cursive',
-    weight: 400,
-    ls: '0.02em',
-    stretch: 1
-  }
-};
-const FONT_KEYS = ['syne', 'unbounded', 'dela', 'archivo', 'oxanium', 'glitch'];
+      <div class="v2-workspace">
+        <div class="v2-left-zone">
+          <button id="v2GenBtn" class="v2-btn-gen">генерировать</button>
+          <div class="v2-toggles">
+            <button id="v2LeetBtn" class="v2-pill active">лит сп3к</button>
+            <button id="v2DigitsBtn" class="v2-pill">цифры</button>
+            <button id="v2DecorBtn" class="v2-pill">декор</button>
+          </div>
+        </div>
 
-/* ============================================================
-   СОСТОЯНИЕ
-   ============================================================ */
-const state = {
-  theme: 'dark',
-  activeCats: new Set(['street']),
-  baseWord: '',
-  l33t: true,
-  l33tDensity: 2,
-  maxLength: 12,
-  capsLock: false,
-  separators: true,
-  displayFont: 'syne',
-  currentNick: 'str3etr0t',
-  currentMeta: 'УЛИЦА / АНДЕГРАУНД · L33T',
-  favorites: [],
-  recents: [],
-  collectionTab: 'recent'
-};
+        <div class="v2-styles">
+          <button class="v2-style active" data-style="street">улица</button>
+          <button class="v2-style" data-style="aesthetic">cutteal</button>
+          <button class="v2-style" data-style="dark">мрак</button>
+          <button class="v2-style" data-style="cyber">кибер</button>
+          <button class="v2-style active" data-style="compound">связки</button>
+        </div>
+      </div>
+    </main>
+  </div>
 
-/* ============================================================
-   УТИЛИТЫ
-   ============================================================ */
-const $ = id => document.getElementById(id);
+  <div id="toast" class="toast">скопировано</div>
 
-function pickFrom(arr) {
-  return arr[Math.floor(Math.random() * arr.length)];
-}
+  <script>
+    let activeVersion = null;
 
-function pickFromPools(pools) {
-  if (!pools.length) return '';
-  return pickFrom(pickFrom(pools));
-}
-
-function showSnackbar(text) {
-  const sb = $('snackbar');
-  sb.textContent = text;
-  sb.classList.add('show');
-  clearTimeout(showSnackbar._t);
-  showSnackbar._t = setTimeout(() => sb.classList.remove('show'), 2100);
-}
-
-async function copyText(text) {
-  if (!text) return;
-  try {
-    await navigator.clipboard.writeText(text);
-  } catch (e) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); } catch (err) {}
-    document.body.removeChild(ta);
-  }
-}
-
-function safeParseArray(key) {
-  try {
-    const v = JSON.parse(localStorage.getItem(key));
-    return Array.isArray(v) ? v.filter(x => typeof x === 'string') : [];
-  } catch (e) {
-    return [];
-  }
-}
-
-function saveFavorites() {
-  try { localStorage.setItem('nickforge_favorites_v1', JSON.stringify(state.favorites)); } catch (e) {}
-}
-function saveRecents() {
-  try { localStorage.setItem('nickforge_recents_v1', JSON.stringify(state.recents)); } catch (e) {}
-}
-function saveTheme() {
-  try { localStorage.setItem('nickforge_theme_v1', state.theme); } catch (e) {}
-}
-function saveFont() {
-  try { localStorage.setItem('nickforge_font_v1', state.displayFont); } catch (e) {}
-}
-
-function loadStorage() {
-  state.favorites = safeParseArray('nickforge_favorites_v1');
-  state.recents = safeParseArray('nickforge_recents_v1').slice(0, 12);
-  try {
-    const t = localStorage.getItem('nickforge_theme_v1');
-    if (t === 'light' || t === 'dark') state.theme = t;
-  } catch (e) {}
-  try {
-    const f = localStorage.getItem('nickforge_font_v1');
-    if (f && FONT_MAP[f]) state.displayFont = f;
-  } catch (e) {}
-}
-
-/* ============================================================
-   ТЕМА
-   ============================================================ */
-function setTheme(theme) {
-  state.theme = theme;
-  document.body.classList.toggle('dark', theme === 'dark');
-  document.body.dataset.theme = theme;
-  document.querySelectorAll('[data-theme-btn]').forEach(b => {
-    b.classList.toggle('active', b.dataset.themeBtn === theme);
-  });
-  saveTheme();
-}
-
-/* ============================================================
-   L33T
-   ============================================================ */
-function applyLeet(str) {
-  const map = { e: '3', o: '0', l: '1', a: '4', i: '1', s: '5', t: '7' };
-  const chars = [...str];
-  const eligible = [];
-  for (let i = 1; i < chars.length; i++) {
-    const lo = chars[i].toLowerCase();
-    if (map[lo]) eligible.push(i);
-  }
-  if (!eligible.length) return str;
-  let count;
-  if (state.l33tDensity === 1) {
-    count = Math.min(eligible.length, 1 + Math.floor(Math.random() * 2));
-  } else if (state.l33tDensity === 2) {
-    count = Math.max(1, Math.round(eligible.length * (0.5 + Math.random() * 0.25)));
-  } else {
-    count = Math.max(1, Math.round(eligible.length * (0.85 + Math.random() * 0.15)));
-  }
-  for (let i = eligible.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [eligible[i], eligible[j]] = [eligible[j], eligible[i]];
-  }
-  const chosen = eligible.slice(0, Math.min(count, eligible.length));
-  chosen.forEach(idx => {
-    const lo = chars[idx].toLowerCase();
-    chars[idx] = map[lo];
-  });
-  return chars.join('');
-}
-
-/* ============================================================
-   ГЕНЕРАЦИЯ
-   ============================================================ */
-function getRootPools(cats) {
-  const pools = [];
-  ROOT_CATS.forEach(k => {
-    if (cats.has(k)) pools.push(DICT[k]);
-  });
-  return pools;
-}
-
-function makeNick(avoidSet) {
-  const cats = state.activeCats;
-  const rawPools = getRootPools(cats);
-  const pools = rawPools.length
-    ? rawPools
-    : [DICT.street, DICT.dark, DICT.cyber];
-  const base = state.baseWord.trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
-  const hasCompound = cats.has('compound');
-  const hasShort = cats.has('short');
-  const maxLen = state.maxLength;
-
-  for (let attempt = 0; attempt < 500; attempt++) {
-    let raw = '';
-    let compound = false;
-
-    if (base) {
-      if (base.length >= maxLen) {
-        raw = base.slice(0, maxLen);
-      } else if (Math.random() < 0.62) {
-        const root = pickFromPools(pools);
-        if (root && root !== base) {
-          const sep = (state.separators && Math.random() < 0.25)
-            ? (Math.random() < 0.5 ? '.' : '_')
-            : '';
-          if (Math.random() < 0.5) raw = base + sep + root;
-          else raw = root + sep + base;
-          compound = true;
-        }
-      }
-      if (!raw) {
-        if (Math.random() < 0.5) raw = pickFrom(['ex', 'no', 'sub', 'raw']) + base;
-        else raw = base + pickFrom(['ix', 'yx', 'os', 'on']);
-      }
-    } else {
-      const strats = [];
-      if (hasCompound) strats.push('compound');
-      if (hasShort) strats.push('short');
-      if (rawPools.length) strats.push('root');
-      if (!strats.length) strats.push('root');
-      const strat = pickFrom(strats);
-
-      if (strat === 'short') {
-        raw = pickFrom(DICT.short);
-      } else if (strat === 'compound') {
-        const r1 = pickFromPools(pools);
-        let r2 = pickFromPools(pools);
-        let guard = 0;
-        while (r2 === r1 && guard++ < 30) r2 = pickFromPools(pools);
-        if (!r1 || !r2) continue;
-        if (r1.slice(-1) === r2[0]) continue;
-        const vowels = 'aeiou';
-        if (vowels.includes(r1.slice(-1)) && vowels.includes(r2[0])) continue;
-        const sep = (state.separators && Math.random() < 0.35)
-          ? (Math.random() < 0.5 ? '.' : '_')
-          : '';
-        raw = r1 + sep + r2;
-        compound = true;
+    function selectVersion(ver) {
+      activeVersion = ver;
+      document.getElementById('versionSelector').classList.add('hidden');
+      if (ver === 'v1') {
+        document.getElementById('view-v2').classList.add('hidden');
+        document.getElementById('view-v1').classList.remove('hidden');
       } else {
-        const root = pickFromPools(pools);
-        if (!root) continue;
-        raw = root;
-        if (Math.random() < 0.28) {
-          if (Math.random() < 0.5) raw = pickFrom(['ex', 'no', 'sub', 'raw']) + raw;
-          else raw = raw + pickFrom(['ix', 'yx', 'os', 'on']);
-        }
+        document.getElementById('view-v1').classList.add('hidden');
+        document.getElementById('view-v2').classList.remove('hidden');
       }
     }
 
-    if (!raw) continue;
-    raw = raw.toLowerCase();
-    if (raw.length > maxLen) {
-      if (compound) continue;
-      raw = raw.slice(0, maxLen);
+    function openSelector() {
+      activeVersion = null;
+      document.getElementById('versionSelector').classList.remove('hidden');
     }
-    if (raw.length < 3) continue;
 
-    let nick = raw;
-    if (state.l33t) nick = applyLeet(nick);
-    if (state.capsLock) nick = nick.toUpperCase();
-    if (avoidSet && avoidSet.has(nick)) continue;
-    return nick;
-  }
+    const DICT = {
+      street: ['street','block','rot','walk','haze','raw','grim','concrete','dust','tape','dirt','rust','alley','smoke','brick','gutter','asphalt','hood','drift','mud','slab','curb','iron','crow'],
+      aesthetic: ['cut','teal','veil','silk','pale','mist','dim','thin','soft','still','wisp','rime','haze','mire','lorn','tear','glass','velour','lumen','ether','sable','ivory','faint','ink'],
+      dark: ['void','cult','crypt','phantom','hex','shade','ritual','omen','ash','grave','dusk','thorn','mire','bleak','curse','gloom','fang','bone','wraith','abyss','sin','noct','scythe','umbra'],
+      cyber: ['pulse','visual','strafe','reach','velo','krit','zero','byte','null','proxy','glitch','static','core','sync','ghost','wire','node','ping','grid','vortex','flux','cipher','lunar','koid'],
+      short: ['cut','rot','hex','ash','raw','sin','mud','fog','vex','nix','kry','zro','blk','str','dsk','vld','grv','rtx','wlk','crw','shd','glt','byt','nll'],
+      prefixes: ['no','un','ex','sub','low','raw','blk','out','off','cut','0x'],
+      suffixes: ['teal','veil','wisp','rime','zz','xx','ix','on','os','ex','yx'],
+      decors: [(n)=>`†${n}†`, (n)=>`//${n}`, (n)=>`[${n}]`, (n)=>`${n}.exe`, (n)=>`${n}_`, (n)=>`⌖${n}`, (n)=>`${n}⸸`]
+    };
 
-  let fallback = pickFrom(DICT.street).slice(0, maxLen);
-  if (state.l33t) fallback = applyLeet(fallback);
-  if (state.capsLock) fallback = fallback.toUpperCase();
-  return fallback;
-}
+    const LEET_MAP = { e: '3', o: '0', l: '1', a: '4', i: '1', s: '5', t: '7' };
+    const rand = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
-function buildMeta() {
-  const parts = [];
-  const base = state.baseWord.trim().toLowerCase();
-  if (base) {
-    parts.push('ОСНОВА: ' + base.toUpperCase());
-  } else {
-    const labels = [];
-    state.activeCats.forEach(k => {
-      if (CAT_LABEL[k]) labels.push(CAT_LABEL[k].toUpperCase());
-    });
-    parts.push(labels.length ? labels.join(' + ') : 'СЛУЧАЙНЫЙ МИКС');
-  }
-  if (state.l33t) parts.push('L33T');
-  if (state.capsLock) parts.push('CAPS');
-  return parts.join(' · ');
-}
-
-function updateFavBtn() {
-  const btn = $('favBtn');
-  const isFav = state.favorites.includes(state.currentNick);
-  btn.classList.toggle('active', isFav);
-  btn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
-  btn.title = isFav ? 'Убрать из избранного' : 'В избранное';
-}
-
-function addRecent(nick) {
-  const idx = state.recents.indexOf(nick);
-  if (idx !== -1) state.recents.splice(idx, 1);
-  state.recents.unshift(nick);
-  if (state.recents.length > 12) state.recents.length = 12;
-  saveRecents();
-}
-
-function addRecentMany(arr) {
-  arr.forEach(n => addRecent(n));
-  renderCollection();
-}
-
-function setCurrentNick(nick, meta, addToRecent) {
-  state.currentNick = nick;
-  state.currentMeta = meta;
-  $('nickValue').textContent = nick;
-  $('nickMeta').textContent = meta;
-  updateFavBtn();
-  if (addToRecent) {
-    addRecent(nick);
-    renderCollection();
-  }
-}
-
-function toggleFavorite() {
-  if (!state.currentNick) return;
-  const idx = state.favorites.indexOf(state.currentNick);
-  if (idx !== -1) {
-    state.favorites.splice(idx, 1);
-    showSnackbar('Удалено из избранного');
-  } else {
-    state.favorites.unshift(state.currentNick);
-    showSnackbar('Добавлено в избранное');
-  }
-  saveFavorites();
-  updateFavBtn();
-  renderCollection();
-}
-
-function renderCollection() {
-  $('tabRecent').textContent = 'Недавние (' + state.recents.length + ')';
-  $('tabFav').textContent = 'Избранное (' + state.favorites.length + ')';
-  document.querySelectorAll('#colTabs .col-tab').forEach(b => {
-    b.classList.toggle('active', b.dataset.tab === state.collectionTab);
-  });
-
-  const list = $('colList');
-  list.innerHTML = '';
-  const items = state.collectionTab === 'recent' ? state.recents : state.favorites;
-
-  if (!items.length) {
-    const e = document.createElement('span');
-    e.className = 'empty-note';
-    e.textContent = state.collectionTab === 'recent'
-      ? 'Пока пусто — сгенерируй первый ник'
-      : 'В избранном пока пусто';
-    list.appendChild(e);
-    return;
-  }
-
-  items.forEach(nick => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'pill';
-    b.textContent = nick;
-    b.addEventListener('click', () => {
-      copyText(nick);
-      showSnackbar('Скопировано: ' + nick);
-    });
-    list.appendChild(b);
-  });
-}
-
-function clearCollection() {
-  if (state.collectionTab === 'recent') {
-    state.recents = [];
-    saveRecents();
-  } else {
-    state.favorites = [];
-    saveFavorites();
-  }
-  renderCollection();
-  updateFavBtn();
-  showSnackbar('Список очищен');
-}
-
-function generateSingle() {
-  const avoid = new Set();
-  if (state.currentNick) avoid.add(state.currentNick);
-  let nick = makeNick(avoid);
-  if (nick === state.currentNick) nick = makeNick(avoid);
-  if (!nick) nick = 'str3etr0t';
-  setCurrentNick(nick, buildMeta(), true);
-  const el = $('nickValue');
-  el.style.transition = 'none';
-  el.style.opacity = '0.35';
-  requestAnimationFrame(() => {
-    el.style.transition = 'opacity .25s ease';
-    el.style.opacity = '1';
-  });
-}
-
-function generateBatch() {
-  const avoid = new Set();
-  if (state.currentNick) avoid.add(state.currentNick);
-  const arr = [];
-  let guard = 0;
-  while (arr.length < 6 && guard++ < 500) {
-    const n = makeNick(avoid);
-    if (!n || avoid.has(n)) continue;
-    avoid.add(n);
-    arr.push(n);
-  }
-  const grid = $('batchGrid');
-  grid.innerHTML = '';
-  const font = FONT_MAP[state.displayFont];
-  arr.forEach(nick => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'batch-card';
-    b.textContent = nick;
-    b.style.fontFamily = font.cssFamily;
-    b.style.fontWeight = String(font.weight);
-    b.style.letterSpacing = font.ls;
-    b.addEventListener('click', () => {
-      setCurrentNick(nick, buildMeta(), false);
-      copyText(nick);
-      showSnackbar('Ник выбран и скопирован');
-    });
-    grid.appendChild(b);
-  });
-  $('batch').classList.add('visible');
-  addRecentMany(arr);
-}
-
-/* ============================================================
-   UI: ШРИФТЫ
-   ============================================================ */
-function applyDisplayFont() {
-  const f = FONT_MAP[state.displayFont] || FONT_MAP.syne;
-  const root = document.documentElement;
-  root.style.setProperty('--font-nick', f.cssFamily);
-  root.style.setProperty('--nick-weight', String(f.weight));
-  root.style.setProperty('--nick-ls', f.ls);
-  root.style.setProperty('--nick-stretch', String(f.stretch));
-}
-
-function renderFontPills() {
-  const wrap = $('fontPills');
-  wrap.innerHTML = '';
-  FONT_KEYS.forEach(k => {
-    const f = FONT_MAP[k];
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'font-pill' + (state.displayFont === k ? ' active' : '');
-    b.textContent = f.label;
-    b.style.fontFamily = f.cssFamily;
-    b.style.fontWeight = String(f.weight);
-    b.addEventListener('click', () => {
-      state.displayFont = k;
-      applyDisplayFont();
-      renderFontPills();
-      saveFont();
-    });
-    wrap.appendChild(b);
-  });
-}
-
-/* ============================================================
-   UI: КАТЕГОРИИ
-   ============================================================ */
-function renderCatChips() {
-  const wrap = $('catChips');
-  wrap.innerHTML = '';
-  CATS.forEach(cat => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'chip' + (state.activeCats.has(cat.key) ? ' active' : '');
-    b.innerHTML = '<span class="check">✓</span>' + cat.label;
-    b.addEventListener('click', () => {
-      if (state.activeCats.has(cat.key)) {
-        if (state.activeCats.size === 1) {
-          showSnackbar('Нужна хотя бы одна категория');
-          return;
-        }
-        state.activeCats.delete(cat.key);
-      } else {
-        state.activeCats.add(cat.key);
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text);
       }
-      renderCatChips();
-    });
-    wrap.appendChild(b);
-  });
-}
+      toast.textContent = 'скопировано: ' + text;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 1700);
+    }
 
-/* ============================================================
-   UI: СЛАЙДЕРЫ
-   ============================================================ */
-function setFill(el) {
-  const min = +el.min, max = +el.max, v = +el.value;
-  const pct = ((v - min) / (max - min)) * 100;
-  el.style.setProperty('--fill', pct + '%');
-}
+    function applyLeet(str, density = 2) {
+      const prob = density === 1 ? 0.35 : density === 2 ? 0.65 : 0.92;
+      const keys = density === 1 ? ['e','o','l'] : density === 2 ? ['e','o','l','a','i'] : ['e','o','l','a','i','s','t'];
+      let out = '', changed = 0;
+      for (let ch of str.toLowerCase()) {
+        if (keys.includes(ch) && Math.random() < prob) { out += LEET_MAP[ch]; changed++; }
+        else out += ch;
+      }
+      if (!changed) {
+        for (let i = 0; i < str.length; i++) {
+          if (LEET_MAP[str[i]]) { out = str.slice(0, i) + LEET_MAP[str[i]] + str.slice(i + 1); break; }
+        }
+      }
+      return out;
+    }
 
-/* ============================================================
-   СОБЫТИЯ
-   ============================================================ */
-function bindEvents() {
-  $('themeToggle').addEventListener('click', e => {
-    const b = e.target.closest('[data-theme-btn]');
-    if (!b) return;
-    setTheme(b.dataset.themeBtn);
-  });
+    /* ================= LOGIC FOR V1 ================= */
+    let v1Current = 'str3etr0t';
+    let v1History = ['str3etr0t'];
+    let v1Favs = JSON.parse(localStorage.getItem('nf_v1_favs') || '[]');
+    let v1ShowFavs = false;
 
-  $('nickValue').addEventListener('click', () => {
-    copyText(state.currentNick);
-    showSnackbar('Скопировано: ' + state.currentNick);
-  });
+    function v1BuildNick() {
+      const activeCats = Array.from(document.querySelectorAll('#v1Chips .v1-chip.active')).map(c => c.dataset.cat);
+      const useCompound = activeCats.includes('compound');
+      const wordCats = activeCats.filter(c => c !== 'compound');
+      const cats = wordCats.length ? wordCats : ['street', 'dark'];
+      const maxLen = Number(document.getElementById('v1MaxLen').value);
+      const customRoot = document.getElementById('v1CustomRoot').value.trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      const useSep = document.getElementById('v1Sep').checked;
 
-  $('copyBtn').addEventListener('click', () => {
-    copyText(state.currentNick);
-    showSnackbar('Скопировано: ' + state.currentNick);
-  });
+      let pool = [];
+      cats.forEach(c => { if (DICT[c]) pool = pool.concat(DICT[c]); });
 
-  $('favBtn').addEventListener('click', toggleFavorite);
+      let nick = '';
+      for (let t = 0; t < 12; t++) {
+        if (customRoot) {
+          const w = rand(pool);
+          const sep = useSep && Math.random() > 0.5 ? (Math.random() > 0.5 ? '_' : '.') : '';
+          nick = Math.random() > 0.5 ? customRoot + sep + w : w + sep + customRoot;
+        } else if (useCompound || cats.length > 1) {
+          const w1 = rand(pool);
+          let w2 = rand(pool);
+          if (w1 === w2) w2 = rand(pool);
+          const sep = useSep && Math.random() > 0.45 ? (Math.random() > 0.5 ? '_' : '.') : '';
+          nick = w1 + sep + w2;
+        } else {
+          const w = rand(pool);
+          nick = Math.random() > 0.5 ? rand(DICT.prefixes) + w : w + rand(DICT.suffixes);
+        }
+        if (nick.length <= maxLen) break;
+      }
+      if (nick.length > maxLen) nick = nick.slice(0, maxLen).replace(/[._]$/, '');
+      if (document.getElementById('v1Leet').checked) {
+        nick = applyLeet(nick, Number(document.getElementById('v1Density').value));
+      }
+      if (document.getElementById('v1Caps').checked) nick = nick.toUpperCase();
+      return nick;
+    }
 
-  $('genBtn').addEventListener('click', generateSingle);
-  $('gen6Btn').addEventListener('click', generateBatch);
-
-  $('baseInput').addEventListener('input', () => {
-    state.baseWord = $('baseInput').value;
-  });
-
-  $('baseReset').addEventListener('click', () => {
-    $('baseInput').value = '';
-    state.baseWord = '';
-  });
-
-  $('swLeet').addEventListener('change', () => {
-    state.l33t = $('swLeet').checked;
-  });
-
-  $('swCaps').addEventListener('change', () => {
-    state.capsLock = $('swCaps').checked;
-  });
-
-  $('swSep').addEventListener('change', () => {
-    state.separators = $('swSep').checked;
-  });
-
-  $('density').addEventListener('input', () => {
-    state.l33tDensity = parseInt($('density').value, 10);
-    $('densityVal').textContent = String(state.l33tDensity);
-    setFill($('density'));
-  });
-
-  $('maxLen').addEventListener('input', () => {
-    state.maxLength = parseInt($('maxLen').value, 10);
-    $('maxLenVal').textContent = String(state.maxLength);
-    setFill($('maxLen'));
-  });
-
-  $('colTabs').addEventListener('click', e => {
-    const b = e.target.closest('.col-tab');
-    if (!b) return;
-    state.collectionTab = b.dataset.tab;
-    renderCollection();
-  });
-
-  $('clearBtn').addEventListener('click', clearCollection);
-
-  document.addEventListener('keydown', e => {
-    if (e.code !== 'Space' || e.repeat) return;
-    const t = e.target;
-    if (t && typeof t.closest === 'function' && t.closest('input, textarea, select, button, [contenteditable="true"]')) return;
-    e.preventDefault();
-    generateSingle();
-  });
-}
-
-/* ============================================================
-   ИНИЦИАЛИЗАЦИЯ
-   ============================================================ */
-function init() {
-  loadStorage();
-  setTheme(state.theme);
-  applyDisplayFont();
-  renderFontPills();
-  renderCatChips();
-  renderCollection();
-
-  $('baseInput').value = state.baseWord;
-  $('swLeet').checked = state.l33t;
-  $('swCaps').checked = state.capsLock;
-  $('swSep').checked = state.separators;
-
-  $('density').value = state.l33tDensity;
-  $('densityVal').textContent = String(state.l33tDensity);
-  setFill($('density'));
-
-  $('maxLen').value = state.maxLength;
-  $('maxLenVal').textContent = String(state.maxLength);
-  setFill($('maxLen'));
-
-  $('nickValue').textContent = state.currentNick;
-  $('nickMeta').textContent = state.currentMeta;
-  updateFavBtn();
-
-  bindEvents();
-
-  const avoid = new Set();
-  let first = makeNick(avoid);
-  if (!first) first = 'str3etr0t';
-  setCurrentNick(first, buildMeta(), true);
-}
-
-init();
-
-/* ============================================================
-   ПОДСТРАХОВКА ДЛЯ ЗАГРУЗКИ ШРИФТОВ
-   ============================================================ */
-const FONT_SPECS = [
-  '800 100px "Syne"',
-  '800 100px "Unbounded"',
-  '400 100px "Dela Gothic One"',
-  '400 100px "Archivo Black"',
-  '800 100px "Oxanium"',
-  '400 100px "Rubik Glitch"'
-];
-
-function triggerFonts() {
-  const div = document.createElement('div');
-  div.style.cssText = 'position:absolute;left:-99999px;top:-99999px;visibility:hidden;pointer-events:none;font-size:100px;';
-  div.innerHTML =
-    '<span style="font-family:\'Syne\';font-weight:800">A</span>' +
-    '<span style="font-family:\'Unbounded\';font-weight:800">A</span>' +
-    '<span style="font-family:\'Dela Gothic One\';font-weight:400">A</span>' +
-    '<span style="font-family:\'Archivo Black\';font-weight:400">A</span>' +
-    '<span style="font-family:\'Oxanium\';font-weight:800">A</span>' +
-    '<span style="font-family:\'Rubik Glitch\';font-weight:400">A</span>';
-  document.body.appendChild(div);
-  return div;
-}
-
-function loadFonts() {
-  const div = triggerFonts();
-  if (document.fonts && document.fonts.load) {
-    Promise.all(FONT_SPECS.map(s => document.fonts.load(s).catch(() => null)))
-      .finally(() => {
-        if (div.parentNode) div.parentNode.removeChild(div);
+    function v1RenderSaved() {
+      const list = v1ShowFavs ? v1Favs : v1History;
+      const box = document.getElementById('v1SavedList');
+      document.getElementById('v1HistCount').textContent = v1History.length;
+      document.getElementById('v1FavCount').textContent = v1Favs.length;
+      box.innerHTML = '';
+      list.forEach(n => {
+        const b = document.createElement('button');
+        b.className = 'v1-saved-pill';
+        b.textContent = n;
+        b.onclick = () => { v1Current = n; document.getElementById('v1Nick').textContent = n; copyText(n); };
+        box.appendChild(b);
       });
-  } else {
-    setTimeout(() => {
-      if (div.parentNode) div.parentNode.removeChild(div);
-    }, 1500);
-  }
-}
+    }
 
-loadFonts();
-if (document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(() => loadFonts());
-}
-window.addEventListener('load', loadFonts);
-</script>
+    function v1Generate() {
+      v1Current = v1BuildNick();
+      document.getElementById('v1Nick').textContent = v1Current;
+      if (!v1History.includes(v1Current)) {
+        v1History.unshift(v1Current);
+        if (v1History.length > 12) v1History.pop();
+      }
+      document.getElementById('v1FavBtn').classList.toggle('fav-active', v1Favs.includes(v1Current));
+      v1RenderSaved();
+    }
+
+    document.getElementById('v1GenBtn').onclick = v1Generate;
+    document.getElementById('v1Nick').onclick = () => copyText(v1Current);
+    document.getElementById('v1CopyBtn').onclick = () => copyText(v1Current);
+    document.getElementById('v1FavBtn').onclick = () => {
+      const idx = v1Favs.indexOf(v1Current);
+      if (idx === -1) v1Favs.unshift(v1Current); else v1Favs.splice(idx, 1);
+      localStorage.setItem('nf_v1_favs', JSON.stringify(v1Favs));
+      document.getElementById('v1FavBtn').classList.toggle('fav-active', v1Favs.includes(v1Current));
+      v1RenderSaved();
+    };
+    document.getElementById('v1BatchBtn').onclick = () => {
+      const grid = document.getElementById('v1BatchGrid');
+      grid.innerHTML = '';
+      grid.classList.add('visible');
+      for (let i = 0; i < 6; i++) {
+        const n = v1BuildNick();
+        const item = document.createElement('button');
+        item.className = 'v1-batch-item';
+        item.textContent = n;
+        item.onclick = () => { v1Current = n; document.getElementById('v1Nick').textContent = n; copyText(n); };
+        grid.appendChild(item);
+      }
+    };
+    document.getElementById('v1ToggleTab').onclick = (e) => {
+      v1ShowFavs = !v1ShowFavs;
+      e.target.textContent = v1ShowFavs ? 'Показать недавние' : 'Показать избранное';
+      v1RenderSaved();
+    };
+    document.querySelectorAll('#v1Chips .v1-chip').forEach(c => c.onclick = () => {
+      c.classList.toggle('active');
+      if (!document.querySelector('#v1Chips .v1-chip.active')) c.classList.add('active');
+    });
+    document.querySelectorAll('.v1-font-btn[data-font]').forEach(b => b.onclick = () => {
+      document.querySelectorAll('.v1-font-btn[data-font]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      document.documentElement.style.setProperty('--nick-font', b.dataset.font);
+      document.documentElement.style.setProperty('--nick-scale', b.dataset.scale);
+    });
+    document.querySelectorAll('.v1-theme-btn').forEach(b => b.onclick = () => {
+      document.querySelectorAll('.v1-theme-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      document.documentElement.classList.toggle('dark', b.dataset.v1Theme === 'dark');
+    });
+    document.getElementById('v1Density').oninput = (e) => document.getElementById('v1DensVal').textContent = e.target.value;
+    document.getElementById('v1MaxLen').oninput = (e) => document.getElementById('v1LenVal').textContent = e.target.value;
+    document.getElementById('v1ClearRoot').onclick = () => document.getElementById('v1CustomRoot').value = '';
+    v1RenderSaved();
+
+    /* ================= LOGIC FOR V2 (САМО ПИС) ================= */
+    let v2Current = 'str3etr0t';
+    const v2Text = document.getElementById('v2ResultText');
+
+    function v2Generate() {
+      const styles = Array.from(document.querySelectorAll('.v2-style.active')).map(s => s.dataset.style);
+      const useCompound = styles.includes('compound');
+      const wordCats = styles.filter(s => s !== 'compound');
+      const cats = wordCats.length ? wordCats : ['street', 'aesthetic'];
+
+      let pool = [];
+      cats.forEach(c => { if (DICT[c]) pool = pool.concat(DICT[c]); });
+
+      let nick = '';
+      if (useCompound || cats.length > 1) {
+        const w1 = rand(pool);
+        let w2 = rand(pool);
+        if (w1 === w2) w2 = rand(pool);
+        nick = w1 + w2;
+      } else {
+        const w = rand(pool);
+        nick = Math.random() > 0.5 ? rand(DICT.prefixes) + w : w + rand(DICT.suffixes);
+      }
+
+      if (document.getElementById('v2LeetBtn').classList.contains('active')) nick = applyLeet(nick, 2);
+      if (document.getElementById('v2DigitsBtn').classList.contains('active')) nick += rand(['01','07','13','66','77','99','00','404','808']);
+      if (document.getElementById('v2DecorBtn').classList.contains('active')) nick = rand(DICT.decors)(nick);
+
+      v2Current = nick;
+      v2Text.classList.add('animating');
+      setTimeout(() => {
+        v2Text.textContent = v2Current;
+        v2Text.classList.remove('animating');
+      }, 130);
+    }
+
+    document.getElementById('v2GenBtn').onclick = v2Generate;
+    document.getElementById('v2ResultBox').onclick = () => copyText(v2Current);
+    ['v2LeetBtn', 'v2DigitsBtn', 'v2DecorBtn'].forEach(id => {
+      document.getElementById(id).onclick = (e) => e.target.classList.toggle('active');
+    });
+    document.querySelectorAll('.v2-style').forEach(s => s.onclick = () => {
+      s.classList.toggle('active');
+      if (!document.querySelector('.v2-style.active')) s.classList.add('active');
+    });
+
+    /* Spacebar shortcut for active version */
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && document.activeElement.tagName !== 'INPUT') {
+        if (activeVersion === 'v1') { e.preventDefault(); v1Generate(); }
+        if (activeVersion === 'v2') { e.preventDefault(); v2Generate(); }
+      }
+    });
+  </script>
 </body>
 </html>
